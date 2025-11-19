@@ -1,0 +1,221 @@
+{
+  "version": "0.1.0",
+  "schema": {
+    "nodeDimensions": [
+      "SocialRole",
+      "CommunicationStyle",
+      "GroupDynamic",
+      "InfluencePattern",
+      "RelationshipType"
+    ],
+    "edgeTypes": [
+      "EMERGES_WITH",
+      "TRANSITIONS_TO",
+      "CONFLICTS_WITH",
+      "SUPPORTS",
+      "INFLUENCES"
+    ],
+    "scales": {
+      "frequency": {
+        "min": 0,
+        "max": 1
+      },
+      "stability": {
+        "min": 0,
+        "max": 1
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "role_guide",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Guide",
+      "description": "Keeps the discussion organized, clarifies goals, and moves the conversation forward through summarizing and structuring.",
+      "color": "#2563EB",
+      "status": "emergent"
+    },
+    {
+      "id": "role_bridge_builder",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Bridge-Builder",
+      "description": "Helps reconcile differences, reduces tension, and connects perspectives when conflict or misunderstanding arises.",
+      "color": "#8B5CF6",
+      "status": "emergent"
+    },
+    {
+      "id": "role_synthesizer",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Synthesizer",
+      "description": "Links ideas or themes together, identifies patterns, and weaves multiple contributions into a coherent whole.",
+      "color": "#10B981",
+      "status": "emergent"
+    },
+    {
+      "id": "role_challenger",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Challenger",
+      "description": "Questions assumptions, probes for deeper reasoning, and encourages critical thinking by testing the strength of ideas.",
+      "color": "#F59E0B",
+      "status": "emergent"
+    },
+    {
+      "id": "role_affirmer",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Affirmer",
+      "description": "Offers emotional validation and encouragement, helping others feel supported, understood, and safe.",
+      "color": "#22C55E",
+      "status": "emergent"
+    },
+    {
+      "id": "role_driver",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Driver",
+      "description": "Takes initiative, proposes direction, and leads momentum by steering decisions or actions.",
+      "color": "#6366F1",
+      "status": "emergent"
+    },
+    {
+      "id": "role_questioner",
+      "dimension": "SocialRole",
+      "type": "EmergentRole",
+      "label": "Questioner",
+      "description": "Maintains critical distance, expresses doubt, and tests claims to ensure accuracy or clarity.",
+      "color": "#EF4444",
+      "status": "emergent"
+    },
+    {
+      "id": "style_direct",
+      "dimension": "CommunicationStyle",
+      "type": "Style",
+      "label": "Direct",
+      "description": "Straightforward, clear communication",
+      "color": "#DC2626",
+      "status": "emergent"
+    },
+    {
+      "id": "style_diplomatic",
+      "dimension": "CommunicationStyle",
+      "type": "Style",
+      "label": "Diplomatic",
+      "description": "Careful, considerate communication",
+      "color": "#F97316",
+      "status": "emergent"
+    },
+    {
+      "id": "style_collaborative",
+      "dimension": "CommunicationStyle",
+      "type": "Style",
+      "label": "Collaborative",
+      "description": "Seeks input and builds on others' ideas",
+      "color": "#10B981",
+      "status": "emergent"
+    },
+    {
+      "id": "dynamic_hierarchical",
+      "dimension": "GroupDynamic",
+      "type": "Dynamic",
+      "label": "Hierarchical",
+      "description": "Clear power structure and roles",
+      "color": "#475569",
+      "status": "emergent"
+    },
+    {
+      "id": "dynamic_egalitarian",
+      "dimension": "GroupDynamic",
+      "type": "Dynamic",
+      "label": "Egalitarian",
+      "description": "Equal participation and shared decision-making",
+      "color": "#64748B",
+      "status": "emergent"
+    },
+    {
+      "id": "influence_persuasive",
+      "dimension": "InfluencePattern",
+      "type": "Pattern",
+      "label": "Persuasive",
+      "description": "Uses logic and reasoning to influence",
+      "color": "#7C3AED",
+      "status": "emergent"
+    },
+    {
+      "id": "influence_emotional",
+      "dimension": "InfluencePattern",
+      "type": "Pattern",
+      "label": "Emotional Appeal",
+      "description": "Uses emotions and values to influence",
+      "color": "#EC4899",
+      "status": "emergent"
+    },
+    {
+      "id": "relationship_mentor",
+      "dimension": "RelationshipType",
+      "type": "Relationship",
+      "label": "Mentor-Protégé",
+      "description": "Teaching and learning relationship",
+      "color": "#0891B2",
+      "status": "emergent"
+    },
+    {
+      "id": "relationship_peer",
+      "dimension": "RelationshipType",
+      "type": "Relationship",
+      "label": "Peer Collaboration",
+      "description": "Equal partnership and mutual support",
+      "color": "#16A34A",
+      "status": "emergent"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "from": "role_guide",
+      "to": "style_diplomatic",
+      "type": "EMERGES_WITH",
+      "weight": 0.8
+    },
+    {
+      "id": "edge_2",
+      "from": "role_bridge_builder",
+      "to": "style_collaborative",
+      "type": "EMERGES_WITH",
+      "weight": 0.9
+    },
+    {
+      "id": "edge_3",
+      "from": "role_driver",
+      "to": "dynamic_hierarchical",
+      "type": "INFLUENCES",
+      "weight": 0.7
+    },
+    {
+      "id": "edge_4",
+      "from": "role_synthesizer",
+      "to": "dynamic_egalitarian",
+      "type": "SUPPORTS",
+      "weight": 0.8
+    }
+  ],
+  "metadata": {
+    "title": "Emergent Social Roles Domain",
+    "description": "Domain for discovering and analyzing social roles that emerge from conversation patterns",
+    "createdAt": "2025-01-18",
+    "updatedAt": "2025-01-18",
+    "nodeCount": 16,
+    "edgeCount": 4,
+    "dimensions": {
+      "SocialRole": 7,
+      "CommunicationStyle": 3,
+      "GroupDynamic": 2,
+      "InfluencePattern": 2,
+      "RelationshipType": 2
+    }
+  }
+}
+

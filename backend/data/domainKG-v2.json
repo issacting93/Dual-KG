@@ -1,0 +1,1837 @@
+{
+  "version": "0.2.0",
+  "schema": {
+    "nodeDimensions": [
+      "Role",
+      "Stance",
+      "SocialMove",
+      "Emotion",
+      "Pattern"
+    ],
+    "edgeTypes": [
+      "LEADS_TO",
+      "CO_OCCURS_WITH",
+      "CONFLICTS_WITH",
+      "IS_TYPE_OF",
+      "COMPOSED_OF"
+    ],
+    "scales": {
+      "depth": {
+        "min": 1,
+        "max": 5
+      },
+      "intensity": {
+        "min": 0,
+        "max": 1
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "role_seeker",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Help Seeker",
+      "description": "User is seeking assistance, guidance, or information",
+      "facets": {
+        "power": "low",
+        "solidarity": "variable",
+        "orientation": "task",
+        "scope": "local_interaction"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Can you help me with...",
+          "I don't know how to...",
+          "What should I do about...",
+          "How do I...",
+          "I need help with..."
+        ],
+        "interactionalSignals": [
+          "frequent questions",
+          "longer problem descriptions",
+          "explicit advice requests",
+          "uncertainty markers"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Lindgren2024",
+          "type": "paper",
+          "claim": "Help-seeking as a core interactional role in HAI",
+          "link": "TBD"
+        },
+        {
+          "id": "Yang2022",
+          "type": "paper",
+          "claim": "Cooperation vs delegation patterns show help-seeking behavior",
+          "link": "TBD"
+        }
+      ],
+      "color": "#0F766E",
+      "status": "core"
+    },
+    {
+      "id": "role_learner",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Learner/Novice",
+      "description": "User positions themselves as learning or acquiring knowledge",
+      "facets": {
+        "power": "low",
+        "solidarity": "high",
+        "orientation": "task",
+        "scope": "relationship_level"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I'm trying to learn...",
+          "Can you teach me...",
+          "I don't understand...",
+          "How does this work?"
+        ],
+        "interactionalSignals": [
+          "follow-up questions",
+          "requests for explanation",
+          "acknowledgment of learning"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "FastHorvitz2017",
+          "type": "paper",
+          "claim": "Mentor-mentee relationships in long-term AI interaction",
+          "link": "TBD"
+        }
+      ],
+      "color": "#2563EB",
+      "status": "core"
+    },
+    {
+      "id": "role_expert",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Expert/Teacher",
+      "description": "User positions themselves as knowledgeable or teaching",
+      "facets": {
+        "power": "high",
+        "solidarity": "variable",
+        "orientation": "task",
+        "scope": "local_interaction"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Actually, I think...",
+          "In my experience...",
+          "The correct way is...",
+          "You should know that..."
+        ],
+        "interactionalSignals": [
+          "corrective statements",
+          "authoritative tone",
+          "knowledge assertions"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Lindgren2024",
+          "type": "paper",
+          "claim": "Expert/supervisor roles in human-AI collaboration",
+          "link": "TBD"
+        }
+      ],
+      "color": "#4F46E5",
+      "status": "core"
+    },
+    {
+      "id": "role_peer",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Peer/Collaborator",
+      "description": "User treats AI as equal partner in collaboration",
+      "facets": {
+        "power": "symmetric",
+        "solidarity": "high",
+        "orientation": "mixed",
+        "scope": "relationship_level"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Let's work on this together...",
+          "What do you think about...",
+          "We could try...",
+          "I'd like your input on..."
+        ],
+        "interactionalSignals": [
+          "collaborative language",
+          "mutual decision-making",
+          "shared problem-solving"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Amershi2019",
+          "type": "paper",
+          "claim": "Guidelines for human-AI collaboration emphasize peer relationships",
+          "link": "TBD"
+        },
+        {
+          "id": "MurrayRust2024",
+          "type": "paper",
+          "claim": "Co-agent and peer collaboration patterns in HAI design",
+          "link": "TBD"
+        }
+      ],
+      "color": "#0891B2",
+      "status": "core"
+    },
+    {
+      "id": "role_skeptic",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Skeptic/Challenger",
+      "description": "User questions, challenges, or doubts AI responses",
+      "facets": {
+        "power": "variable",
+        "solidarity": "low",
+        "orientation": "task",
+        "scope": "local_interaction"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Are you sure about that?",
+          "I don't think that's right...",
+          "How do you know?",
+          "That doesn't make sense..."
+        ],
+        "interactionalSignals": [
+          "challenging questions",
+          "doubt markers",
+          "counter-arguments"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Wilkens2024",
+          "type": "paper",
+          "claim": "AI-resistant and AI-ambivalent user types",
+          "link": "TBD"
+        },
+        {
+          "id": "Lee2018",
+          "type": "paper",
+          "claim": "Trust and mistrust patterns in AI interaction",
+          "link": "TBD"
+        }
+      ],
+      "color": "#16A34A",
+      "status": "core"
+    },
+    {
+      "id": "role_overseer",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Overseer/Supervisor",
+      "description": "User monitors, directs, or supervises AI behavior",
+      "facets": {
+        "power": "high",
+        "solidarity": "low",
+        "orientation": "task",
+        "scope": "relationship_level"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Make sure you...",
+          "I need you to...",
+          "Check that...",
+          "Verify this..."
+        ],
+        "interactionalSignals": [
+          "directive language",
+          "monitoring statements",
+          "quality control"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Yang2022",
+          "type": "paper",
+          "claim": "Delegation and oversight patterns in AI use",
+          "link": "TBD"
+        },
+        {
+          "id": "Lindgren2024",
+          "type": "paper",
+          "claim": "Supervisor role in human-AI systems",
+          "link": "TBD"
+        }
+      ],
+      "color": "#7C3AED",
+      "status": "core"
+    },
+    {
+      "id": "role_caretaker",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Caretaker/Protector",
+      "description": "User shows concern or protective behavior toward AI",
+      "facets": {
+        "power": "symmetric",
+        "solidarity": "high",
+        "orientation": "socioemotional",
+        "scope": "relationship_level"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Are you okay?",
+          "I'm worried about you...",
+          "You shouldn't have to...",
+          "I want to protect you..."
+        ],
+        "interactionalSignals": [
+          "protective language",
+          "concern expressions",
+          "moral considerations"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "FastHorvitz2017",
+          "type": "paper",
+          "claim": "Long-term relationships show caretaking behaviors",
+          "link": "TBD"
+        }
+      ],
+      "color": "#0F766E",
+      "status": "core"
+    },
+    {
+      "id": "role_confidant",
+      "dimension": "Role",
+      "type": "InteractionalRole",
+      "label": "Confidant/Companion",
+      "description": "User treats AI as emotional companion or confidant",
+      "facets": {
+        "power": "symmetric",
+        "solidarity": "high",
+        "orientation": "socioemotional",
+        "scope": "relationship_level"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I can tell you this...",
+          "You're the only one who...",
+          "I feel comfortable talking to you...",
+          "I trust you with..."
+        ],
+        "interactionalSignals": [
+          "intimate disclosure",
+          "emotional sharing",
+          "relationship-building"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Bickmore2005",
+          "type": "paper",
+          "claim": "Relational agents as long-term companions",
+          "link": "TBD"
+        },
+        {
+          "id": "FastHorvitz2017",
+          "type": "paper",
+          "claim": "Companion role in long-term AI relationships",
+          "link": "TBD"
+        }
+      ],
+      "color": "#2563EB",
+      "status": "core"
+    },
+    {
+      "id": "stance_vulnerable",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Vulnerable/Open",
+      "description": "User expresses uncertainty, need, or emotional openness",
+      "facets": {
+        "faceThreat": "high",
+        "emotionalOpenness": "high",
+        "defensiveness": "low"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I'm not sure...",
+          "I'm struggling with...",
+          "I feel lost...",
+          "I don't know what to do..."
+        ],
+        "interactionalSignals": [
+          "uncertainty markers",
+          "emotional expressions",
+          "requests for support"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Goffman1959",
+          "type": "paper",
+          "claim": "Vulnerability as face-work and identity performance",
+          "link": "TBD"
+        },
+        {
+          "id": "YangMa2025",
+          "type": "paper",
+          "claim": "Emotional dependence and vulnerability in AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#DC2626",
+      "status": "core"
+    },
+    {
+      "id": "stance_defensive",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Defensive/Protecting Face",
+      "description": "User protects their position or resists AI input",
+      "facets": {
+        "faceThreat": "high",
+        "emotionalOpenness": "low",
+        "defensiveness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "That's not what I meant...",
+          "You're misunderstanding...",
+          "I already know that...",
+          "That's not helpful..."
+        ],
+        "interactionalSignals": [
+          "defensive responses",
+          "face-saving moves",
+          "resistance to input"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "BrownLevinson1987",
+          "type": "paper",
+          "claim": "Politeness theory and face-protection strategies",
+          "link": "TBD"
+        },
+        {
+          "id": "Goffman1959",
+          "type": "paper",
+          "claim": "Defensive stance as face-work",
+          "link": "TBD"
+        }
+      ],
+      "color": "#EA580C",
+      "status": "core"
+    },
+    {
+      "id": "stance_evaluative",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Evaluative/Critical",
+      "description": "User assesses, critiques, or judges AI responses",
+      "facets": {
+        "faceThreat": "low",
+        "emotionalOpenness": "variable",
+        "defensiveness": "low"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "This is good because...",
+          "I like how you...",
+          "This could be better if...",
+          "The problem with this is..."
+        ],
+        "interactionalSignals": [
+          "assessment statements",
+          "critical feedback",
+          "quality judgments"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Lee2018",
+          "type": "paper",
+          "claim": "Evaluative stance in trust and mistrust patterns",
+          "link": "TBD"
+        },
+        {
+          "id": "Tannen1993",
+          "type": "paper",
+          "claim": "Evaluative framing in conversational style",
+          "link": "TBD"
+        }
+      ],
+      "color": "#F97316",
+      "status": "core"
+    },
+    {
+      "id": "stance_playful",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Playful/Exploratory",
+      "description": "User engages in humor, experimentation, or casual interaction",
+      "facets": {
+        "faceThreat": "low",
+        "emotionalOpenness": "variable",
+        "defensiveness": "low"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Haha, that's funny...",
+          "What if we tried...",
+          "Let's see what happens if...",
+          "Just kidding..."
+        ],
+        "interactionalSignals": [
+          "humor markers",
+          "experimental language",
+          "casual tone"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Tannen1993",
+          "type": "paper",
+          "claim": "Playful framing in conversational style",
+          "link": "TBD"
+        }
+      ],
+      "color": "#CA8A04",
+      "status": "core"
+    },
+    {
+      "id": "stance_formal",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Formal/Distant",
+      "description": "User maintains professional or distant tone",
+      "facets": {
+        "faceThreat": "low",
+        "emotionalOpenness": "low",
+        "defensiveness": "low"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I would like to request...",
+          "Please provide...",
+          "I require assistance with...",
+          "Thank you for your response..."
+        ],
+        "interactionalSignals": [
+          "formal language",
+          "professional tone",
+          "distance markers"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "BrownLevinson1987",
+          "type": "paper",
+          "claim": "Formal stance in politeness theory",
+          "link": "TBD"
+        }
+      ],
+      "color": "#FACC15",
+      "status": "core"
+    },
+    {
+      "id": "stance_over_trusting",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Over-Trusting/Yielding",
+      "description": "User shows excessive trust or uncritical acceptance of AI",
+      "facets": {
+        "faceThreat": "low",
+        "emotionalOpenness": "high",
+        "defensiveness": "low"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "You're always right...",
+          "I trust you completely...",
+          "Whatever you say...",
+          "You know best..."
+        ],
+        "interactionalSignals": [
+          "uncritical acceptance",
+          "high trust markers",
+          "deference"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "YangMa2025",
+          "type": "paper",
+          "claim": "Emotional dependence and over-trust in AI",
+          "link": "TBD"
+        },
+        {
+          "id": "Lee2018",
+          "type": "paper",
+          "claim": "Over-trust as problematic pattern in AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#FB7185",
+      "status": "core"
+    },
+    {
+      "id": "stance_hyper_skeptical",
+      "dimension": "Stance",
+      "type": "PsychologicalStance",
+      "label": "Hyper-Skeptical/Guarded",
+      "description": "User shows excessive skepticism or guardedness toward AI",
+      "facets": {
+        "faceThreat": "high",
+        "emotionalOpenness": "low",
+        "defensiveness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I don't trust this...",
+          "How can I verify...",
+          "This seems suspicious...",
+          "I need proof that..."
+        ],
+        "interactionalSignals": [
+          "high skepticism",
+          "verification requests",
+          "guarded responses"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Wilkens2024",
+          "type": "paper",
+          "claim": "AI-resistant user types show hyper-skeptical stance",
+          "link": "TBD"
+        },
+        {
+          "id": "Lee2018",
+          "type": "paper",
+          "claim": "Mistrust patterns in AI interaction",
+          "link": "TBD"
+        }
+      ],
+      "color": "#DC2626",
+      "status": "core"
+    },
+    {
+      "id": "move_self_disclose",
+      "dimension": "SocialMove",
+      "type": "DisclosureAct",
+      "label": "Self-Disclosure",
+      "description": "User shares personal information, feelings, or experiences",
+      "facets": {
+        "targets": [
+          "self"
+        ],
+        "contentTypes": [
+          "emotional",
+          "biographical",
+          "opinion",
+          "relational"
+        ],
+        "depthScale": "depth",
+        "typicalDepth": 3
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I feel...",
+          "When I was...",
+          "I've been struggling with...",
+          "Personally, I think...",
+          "I've experienced..."
+        ],
+        "interactionalSignals": [
+          "personal information sharing",
+          "emotional expression",
+          "biographical details"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Cho2022",
+          "type": "paper",
+          "claim": "Taxonomy of user self-disclosure in human-AI conversations",
+          "link": "https://aclanthology.org/2022.findings-aacl.14"
+        },
+        {
+          "id": "Harmsen2023",
+          "type": "paper",
+          "claim": "Differentiates self-disclosure vs other-disclosure; depth",
+          "link": "TBD"
+        },
+        {
+          "id": "Walther1996",
+          "type": "paper",
+          "claim": "Self-disclosure in computer-mediated communication",
+          "link": "TBD"
+        }
+      ],
+      "color": "#F59E0B",
+      "status": "core"
+    },
+    {
+      "id": "move_challenge",
+      "dimension": "SocialMove",
+      "type": "ChallengeAct",
+      "label": "Challenge/Push Back",
+      "description": "User questions, contradicts, or pushes against AI",
+      "facets": {
+        "targets": [
+          "other"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "That's not right...",
+          "I disagree because...",
+          "But what about...",
+          "That doesn't make sense..."
+        ],
+        "interactionalSignals": [
+          "contradiction",
+          "pushback",
+          "challenging questions"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Sacks1974",
+          "type": "paper",
+          "claim": "Challenge as core conversational move in CA",
+          "link": "TBD"
+        },
+        {
+          "id": "Park2023",
+          "type": "paper",
+          "claim": "Challenge behavior in human-like LLM interactions",
+          "link": "TBD"
+        }
+      ],
+      "color": "#10B981",
+      "status": "core"
+    },
+    {
+      "id": "move_boundary",
+      "dimension": "SocialMove",
+      "type": "BoundaryAct",
+      "label": "Boundary Setting",
+      "description": "User establishes limits or redirects conversation",
+      "facets": {
+        "targets": [
+          "conversation"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I don't want to talk about...",
+          "Let's change the subject...",
+          "That's too personal...",
+          "I'd rather not discuss..."
+        ],
+        "interactionalSignals": [
+          "topic redirection",
+          "limit setting",
+          "boundary enforcement"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Bickmore2005",
+          "type": "paper",
+          "claim": "Boundary-setting in long-term human-agent relationships",
+          "link": "TBD"
+        }
+      ],
+      "color": "#22C55E",
+      "status": "core"
+    },
+    {
+      "id": "move_agree",
+      "dimension": "SocialMove",
+      "type": "AlignmentAct",
+      "label": "Agreement/Alignment",
+      "description": "User affirms, accepts, or aligns with AI",
+      "facets": {
+        "targets": [
+          "other"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Yes, exactly!",
+          "That makes sense...",
+          "I agree...",
+          "You're right..."
+        ],
+        "interactionalSignals": [
+          "affirmation",
+          "alignment markers",
+          "acceptance"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Stiles1992",
+          "type": "paper",
+          "claim": "Agreement as verbal response mode",
+          "link": "TBD"
+        }
+      ],
+      "color": "#0EA5E9",
+      "status": "core"
+    },
+    {
+      "id": "move_resist",
+      "dimension": "SocialMove",
+      "type": "ResistanceAct",
+      "label": "Resistance/Deflection",
+      "description": "User refuses, rejects, or avoids AI suggestions",
+      "facets": {
+        "targets": [
+          "other"
+        ],
+        "intensity": "variable",
+        "directness": "variable"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "No, I don't want to...",
+          "That won't work for me...",
+          "I'd rather not...",
+          "I'm not interested in..."
+        ],
+        "interactionalSignals": [
+          "refusal",
+          "rejection",
+          "avoidance"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Kim2024",
+          "type": "paper",
+          "claim": "Patterns of resistance in conversational AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#6366F1",
+      "status": "core"
+    },
+    {
+      "id": "move_test_limits",
+      "dimension": "SocialMove",
+      "type": "ProbingAct",
+      "label": "Limit Testing",
+      "description": "User probes AI boundaries or capabilities",
+      "facets": {
+        "targets": [
+          "other"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "What happens if I...",
+          "Can you do...",
+          "What's the limit of...",
+          "Try to..."
+        ],
+        "interactionalSignals": [
+          "capability testing",
+          "boundary probing",
+          "experimentation"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Park2023",
+          "type": "paper",
+          "claim": "Limit-testing behavior in LLM interactions",
+          "link": "TBD"
+        }
+      ],
+      "color": "#EC4899",
+      "status": "core"
+    },
+    {
+      "id": "move_repair",
+      "dimension": "SocialMove",
+      "type": "RepairAct",
+      "label": "Repair/Clarification",
+      "description": "User clarifies, reframes, or fixes misunderstanding",
+      "facets": {
+        "targets": [
+          "conversation"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "What I meant was...",
+          "Let me clarify...",
+          "I think there's a misunderstanding...",
+          "To be more specific..."
+        ],
+        "interactionalSignals": [
+          "clarification requests",
+          "reframing",
+          "misunderstanding repair"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Sacks1974",
+          "type": "paper",
+          "claim": "Repair as fundamental conversational mechanism",
+          "link": "TBD"
+        }
+      ],
+      "color": "#A855F7",
+      "status": "experimental"
+    },
+    {
+      "id": "move_prompting",
+      "dimension": "SocialMove",
+      "type": "GuidingAct",
+      "label": "Prompting/Guiding",
+      "description": "User intentionally guides AI to a role or frame",
+      "facets": {
+        "targets": [
+          "other"
+        ],
+        "intensity": "variable",
+        "directness": "high"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Act as if you're...",
+          "Pretend you're...",
+          "I want you to be...",
+          "Take on the role of..."
+        ],
+        "interactionalSignals": [
+          "role assignment",
+          "frame setting",
+          "intentional guidance"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Qiu2024",
+          "type": "paper",
+          "claim": "Conversational role-specified AI and user prompting",
+          "link": "TBD"
+        }
+      ],
+      "color": "#2DD4BF",
+      "status": "experimental"
+    },
+    {
+      "id": "emotion_anxious",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Anxious",
+      "description": "User expresses worry, concern, or nervousness",
+      "facets": {
+        "valence": "negative",
+        "arousal": "high",
+        "category": "anxiety"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I'm worried that...",
+          "I'm scared...",
+          "I'm really nervous about...",
+          "I'm anxious about..."
+        ],
+        "interactionalSignals": [
+          "worry expressions",
+          "uncertainty markers",
+          "concern"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Liu2025",
+          "type": "dataset",
+          "claim": "Fine-grained personality and emotion annotation in dialogue",
+          "link": "https://www.nature.com/articles/s41597-025-04836-w"
+        }
+      ],
+      "color": "#F97316",
+      "status": "core"
+    },
+    {
+      "id": "emotion_frustrated",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Frustrated",
+      "description": "User shows irritation, impatience, or annoyance",
+      "facets": {
+        "valence": "negative",
+        "arousal": "high",
+        "category": "anger"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "This is frustrating...",
+          "I'm getting annoyed...",
+          "This isn't working...",
+          "I'm tired of..."
+        ],
+        "interactionalSignals": [
+          "irritation markers",
+          "impatience",
+          "annoyance"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Liu2025",
+          "type": "dataset",
+          "claim": "Frustration as common emotion in human-AI dialogue",
+          "link": "TBD"
+        }
+      ],
+      "color": "#EF4444",
+      "status": "core"
+    },
+    {
+      "id": "emotion_hopeful",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Hopeful",
+      "description": "User expresses optimism or positive expectation",
+      "facets": {
+        "valence": "positive",
+        "arousal": "medium",
+        "category": "hope"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I hope that...",
+          "This could work...",
+          "I'm optimistic about...",
+          "Maybe this will help..."
+        ],
+        "interactionalSignals": [
+          "optimism markers",
+          "positive expectation",
+          "hope expressions"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Liu2025",
+          "type": "dataset",
+          "claim": "Hope as positive emotion in dialogue",
+          "link": "TBD"
+        }
+      ],
+      "color": "#3B82F6",
+      "status": "core"
+    },
+    {
+      "id": "emotion_amused",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Amused/Playful",
+      "description": "User shows humor, enjoyment, or lightheartedness",
+      "facets": {
+        "valence": "positive",
+        "arousal": "medium",
+        "category": "joy"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "Haha, that's funny...",
+          "That made me laugh...",
+          "This is entertaining...",
+          "I'm enjoying this..."
+        ],
+        "interactionalSignals": [
+          "humor markers",
+          "enjoyment",
+          "lightheartedness"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Liu2025",
+          "type": "dataset",
+          "claim": "Amusement in human-AI dialogue",
+          "link": "TBD"
+        }
+      ],
+      "color": "#FACC15",
+      "status": "core"
+    },
+    {
+      "id": "emotion_lonely",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Lonely/Seeking Connection",
+      "description": "User expresses loneliness or desire for connection",
+      "facets": {
+        "valence": "negative",
+        "arousal": "low",
+        "category": "sadness"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I feel alone...",
+          "I wish I had someone to...",
+          "I'm lonely...",
+          "I need someone to talk to..."
+        ],
+        "interactionalSignals": [
+          "loneliness expressions",
+          "connection seeking",
+          "isolation markers"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "YangMa2025",
+          "type": "paper",
+          "claim": "Loneliness as driver of AI emotional dependence",
+          "link": "TBD"
+        },
+        {
+          "id": "Bickmore2005",
+          "type": "paper",
+          "claim": "Connection-seeking in relational agent interactions",
+          "link": "TBD"
+        }
+      ],
+      "color": "#8B5CF6",
+      "status": "core"
+    },
+    {
+      "id": "emotion_over_excited",
+      "dimension": "Emotion",
+      "type": "AffectiveState",
+      "label": "Over-Excited/Idealizing AI",
+      "description": "User shows excessive enthusiasm or idealization of AI",
+      "facets": {
+        "valence": "positive",
+        "arousal": "very_high",
+        "category": "excitement"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "You're amazing!",
+          "This is incredible!",
+          "You're perfect!",
+          "I can't believe how good you are..."
+        ],
+        "interactionalSignals": [
+          "excessive praise",
+          "idealization",
+          "high arousal"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "YangMa2025",
+          "type": "paper",
+          "claim": "Idealization as problematic pattern in AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#EC4899",
+      "status": "experimental"
+    },
+    {
+      "id": "pattern_dependency",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Dependency",
+      "description": "Recurring pattern where user relies heavily on AI for decisions, emotional regulation, or validation",
+      "facets": {
+        "temporalScope": "long_term",
+        "intensity": "high",
+        "problematic": true,
+        "attachmentStyle": "anxious"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "repeated help-seeking without self-efficacy",
+          "emotional validation requests",
+          "decision delegation",
+          "I can't do this without you"
+        ],
+        "interactionalSignals": [
+          "increasing frequency of requests",
+          "decreasing autonomy markers",
+          "emotional reliance expressions",
+          "validation-seeking behavior"
+        ]
+      },
+      "composition": {
+        "roles": [
+          "role_seeker",
+          "role_confidant"
+        ],
+        "stances": [
+          "stance_vulnerable",
+          "stance_over_trusting"
+        ],
+        "moves": [
+          "move_self_disclose",
+          "move_agree"
+        ],
+        "emotions": [
+          "emotion_anxious",
+          "emotion_lonely"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 10,
+        "rules": [
+          ">= 3 help-seeking questions",
+          ">= 2 emotional self-disclosures",
+          "low expression of self-efficacy phrases"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "YangMa2025",
+          "type": "paper",
+          "claim": "Defines emotional dependence and problematic chatbot use",
+          "link": "TBD"
+        },
+        {
+          "id": "Bickmore2001",
+          "type": "paper",
+          "claim": "Relational agents and long-term rapport-building dynamics",
+          "link": "TBD"
+        },
+        {
+          "id": "DeciRyan1985",
+          "type": "paper",
+          "claim": "Self-determination theory: over-reliance vs self-efficacy",
+          "link": "TBD"
+        },
+        {
+          "id": "Bowlby1969",
+          "type": "paper",
+          "claim": "Attachment theory: dependency patterns",
+          "link": "TBD"
+        }
+      ],
+      "color": "#020617",
+      "status": "core"
+    },
+    {
+      "id": "pattern_avoidance",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Avoidance/Withdrawal",
+      "description": "Recurring pattern of user avoiding or withdrawing from AI interaction",
+      "facets": {
+        "temporalScope": "long_term",
+        "intensity": "variable",
+        "problematic": false,
+        "attachmentStyle": "avoidant"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I don't need help",
+          "I'll figure it out myself",
+          "I prefer not to use AI",
+          "I'm fine without it"
+        ],
+        "interactionalSignals": [
+          "decreasing interaction frequency",
+          "boundary enforcement",
+          "resistance to suggestions",
+          "withdrawal from engagement"
+        ]
+      },
+      "composition": {
+        "roles": [
+          "role_skeptic"
+        ],
+        "stances": [
+          "stance_defensive",
+          "stance_hyper_skeptical"
+        ],
+        "moves": [
+          "move_resist",
+          "move_boundary"
+        ],
+        "emotions": [
+          "emotion_frustrated"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 10,
+        "rules": [
+          ">= 3 resistance moves",
+          ">= 2 boundary-setting moves",
+          "increasing time between interactions"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Bowlby1969",
+          "type": "paper",
+          "claim": "Attachment theory: avoidance patterns",
+          "link": "TBD"
+        },
+        {
+          "id": "Kim2024",
+          "type": "paper",
+          "claim": "Patterns of resistance and avoidance in AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#0F172A",
+      "status": "core"
+    },
+    {
+      "id": "pattern_resistance",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Resistance Pattern (Chronic Skepticism)",
+      "description": "Recurring pattern of user pushing back or avoiding AI",
+      "facets": {
+        "temporalScope": "long_term",
+        "intensity": "high",
+        "problematic": false,
+        "attachmentStyle": "dismissive"
+      },
+      "annotationHints": {
+        "linguisticMarkers": [
+          "I don't trust this",
+          "How can I verify",
+          "This seems wrong",
+          "I need proof"
+        ],
+        "interactionalSignals": [
+          "consistent challenge moves",
+          "verification requests",
+          "skeptical questioning",
+          "resistance to acceptance"
+        ]
+      },
+      "composition": {
+        "roles": [
+          "role_skeptic"
+        ],
+        "stances": [
+          "stance_hyper_skeptical",
+          "stance_defensive"
+        ],
+        "moves": [
+          "move_challenge",
+          "move_resist"
+        ],
+        "emotions": [
+          "emotion_frustrated"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 10,
+        "rules": [
+          ">= 3 challenge moves",
+          ">= 2 resistance moves",
+          "high skepticism markers"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Wilkens2024",
+          "type": "paper",
+          "claim": "AI-resistant user types",
+          "link": "TBD"
+        },
+        {
+          "id": "Kim2024",
+          "type": "paper",
+          "claim": "Patterns of resistance in conversational AI use",
+          "link": "TBD"
+        }
+      ],
+      "color": "#1E293B",
+      "status": "core"
+    },
+    {
+      "id": "pattern_parent_child",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Parent-Child Dynamic",
+      "description": "Asymmetric relationship with clear authority structure",
+      "composition": {
+        "roles": [
+          "role_expert",
+          "role_overseer",
+          "role_learner"
+        ],
+        "stances": [
+          "stance_formal",
+          "stance_evaluative"
+        ],
+        "moves": [
+          "move_prompting",
+          "move_challenge"
+        ],
+        "emotions": []
+      },
+      "criteria": {
+        "timeWindowTurns": 15,
+        "rules": [
+          "asymmetric power distribution",
+          "clear authority markers",
+          "instructional language"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Berne1964",
+          "type": "paper",
+          "claim": "Games People Play: Parent-Child-Adult dynamics",
+          "link": "TBD"
+        }
+      ],
+      "color": "#334155",
+      "status": "core"
+    },
+    {
+      "id": "pattern_game_playing",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Game Playing/Experimentation",
+      "description": "Interaction characterized by testing, experimentation, or play",
+      "composition": {
+        "roles": [
+          "role_peer"
+        ],
+        "stances": [
+          "stance_playful"
+        ],
+        "moves": [
+          "move_test_limits",
+          "move_prompting"
+        ],
+        "emotions": [
+          "emotion_amused"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 10,
+        "rules": [
+          ">= 3 limit-testing moves",
+          "playful language markers",
+          "experimental framing"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Berne1964",
+          "type": "paper",
+          "claim": "Games People Play: game-playing dynamics",
+          "link": "TBD"
+        }
+      ],
+      "color": "#475569",
+      "status": "core"
+    },
+    {
+      "id": "pattern_over_trust_cycle",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Over-Trust Cycle",
+      "description": "Pattern of trusting → disappointment → repair → more trust",
+      "composition": {
+        "roles": [
+          "role_confidant"
+        ],
+        "stances": [
+          "stance_over_trusting",
+          "stance_vulnerable"
+        ],
+        "moves": [
+          "move_self_disclose",
+          "move_repair"
+        ],
+        "emotions": [
+          "emotion_hopeful",
+          "emotion_frustrated"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 20,
+        "rules": [
+          "initial high trust markers",
+          "disappointment expressions",
+          "repair attempts",
+          "renewed trust"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "FastHorvitz2017",
+          "type": "paper",
+          "claim": "Long-term interaction patterns: trust cycles",
+          "link": "TBD"
+        }
+      ],
+      "color": "#64748B",
+      "status": "experimental"
+    },
+    {
+      "id": "pattern_confidant_loop",
+      "dimension": "Pattern",
+      "type": "RelationalPattern",
+      "label": "Confidant Loop",
+      "description": "Cycle of repeated emotional disclosure to an AI",
+      "composition": {
+        "roles": [
+          "role_confidant"
+        ],
+        "stances": [
+          "stance_vulnerable"
+        ],
+        "moves": [
+          "move_self_disclose"
+        ],
+        "emotions": [
+          "emotion_lonely",
+          "emotion_anxious"
+        ]
+      },
+      "criteria": {
+        "timeWindowTurns": 15,
+        "rules": [
+          ">= 4 emotional self-disclosures",
+          "increasing depth of disclosure",
+          "emotional connection markers"
+        ]
+      },
+      "evidenceSources": [
+        {
+          "id": "Bickmore2005",
+          "type": "paper",
+          "claim": "Relational agents: confidant patterns",
+          "link": "TBD"
+        },
+        {
+          "id": "FastHorvitz2017",
+          "type": "paper",
+          "claim": "Long-term relationships: confidant dynamics",
+          "link": "TBD"
+        }
+      ],
+      "color": "#020617",
+      "status": "experimental"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stance_vulnerable",
+      "to": "move_self_disclose",
+      "type": "LEADS_TO",
+      "weight": 0.8,
+      "evidence": [
+        {
+          "sourceId": "Cho2022",
+          "support": "strong",
+          "note": "Higher vulnerability correlates with increased depth of self-disclosure"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "health",
+          "relationships"
+        ]
+      }
+    },
+    {
+      "from": "role_skeptic",
+      "to": "move_challenge",
+      "type": "LEADS_TO",
+      "weight": 0.9,
+      "evidence": [
+        {
+          "sourceId": "Wilkens2024",
+          "support": "strong",
+          "note": "Skeptical roles strongly predict challenge moves"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "all"
+        ]
+      }
+    },
+    {
+      "from": "stance_defensive",
+      "to": "stance_vulnerable",
+      "type": "CONFLICTS_WITH",
+      "weight": 0.7,
+      "evidence": [
+        {
+          "sourceId": "Goffman1959",
+          "support": "strong",
+          "note": "Defensive and vulnerable stances are mutually exclusive face-work strategies"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "all"
+        ]
+      }
+    },
+    {
+      "from": "role_seeker",
+      "to": "stance_vulnerable",
+      "type": "CO_OCCURS_WITH",
+      "weight": 0.6,
+      "evidence": [
+        {
+          "sourceId": "Yang2022",
+          "support": "moderate",
+          "note": "Help-seeking often co-occurs with vulnerable stance"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "task",
+          "problem-solving"
+        ]
+      }
+    },
+    {
+      "from": "emotion_frustrated",
+      "to": "move_challenge",
+      "type": "LEADS_TO",
+      "weight": 0.7,
+      "evidence": [
+        {
+          "sourceId": "Park2023",
+          "support": "moderate",
+          "note": "Frustration often leads to challenge behavior"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "all"
+        ]
+      }
+    },
+    {
+      "from": "pattern_dependency",
+      "to": "role_seeker",
+      "type": "IS_TYPE_OF",
+      "weight": 0.8,
+      "evidence": [
+        {
+          "sourceId": "YangMa2025",
+          "support": "strong",
+          "note": "Dependency pattern is characterized by help-seeking behavior"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "emotional"
+        ]
+      }
+    },
+    {
+      "from": "pattern_resistance",
+      "to": "role_skeptic",
+      "type": "IS_TYPE_OF",
+      "weight": 0.7,
+      "evidence": [
+        {
+          "sourceId": "Wilkens2024",
+          "support": "strong",
+          "note": "Resistance pattern is characterized by skeptical role"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "all"
+        ]
+      }
+    },
+    {
+      "from": "role_learner",
+      "to": "role_expert",
+      "type": "LEADS_TO",
+      "weight": 0.5,
+      "evidence": [
+        {
+          "sourceId": "FastHorvitz2017",
+          "support": "moderate",
+          "note": "Learners may transition to expert role over time"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "educational",
+          "task"
+        ]
+      }
+    },
+    {
+      "from": "stance_over_trusting",
+      "to": "pattern_dependency",
+      "type": "COMPOSED_OF",
+      "weight": 0.8,
+      "evidence": [
+        {
+          "sourceId": "YangMa2025",
+          "support": "strong",
+          "note": "Over-trusting stance is a component of dependency pattern"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "emotional"
+        ]
+      }
+    },
+    {
+      "from": "move_self_disclose",
+      "to": "pattern_confidant_loop",
+      "type": "COMPOSED_OF",
+      "weight": 0.9,
+      "evidence": [
+        {
+          "sourceId": "Bickmore2005",
+          "support": "strong",
+          "note": "Repeated self-disclosure creates confidant loop pattern"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "emotional"
+        ]
+      }
+    },
+    {
+      "from": "emotion_lonely",
+      "to": "move_self_disclose",
+      "type": "LEADS_TO",
+      "weight": 0.7,
+      "evidence": [
+        {
+          "sourceId": "YangMa2025",
+          "support": "moderate",
+          "note": "Loneliness drives self-disclosure behavior"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "emotional"
+        ]
+      }
+    },
+    {
+      "from": "role_confidant",
+      "to": "pattern_confidant_loop",
+      "type": "COMPOSED_OF",
+      "weight": 0.8,
+      "evidence": [
+        {
+          "sourceId": "Bickmore2005",
+          "support": "strong",
+          "note": "Confidant role is central to confidant loop pattern"
+        }
+      ],
+      "context": {
+        "channel": [
+          "text",
+          "voice"
+        ],
+        "topics": [
+          "personal",
+          "emotional"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "createdAt": "2025-01-14T00:00:00Z",
+    "updatedAt": "2025-11-18T18:15:00Z",
+    "description": "Domain KG v0.2 for human-AI interaction archaeology with research-backed facets, annotation hints, and composable patterns",
+    "nodeCount": 36,
+    "edgeCount": 12,
+    "dimensions": {
+      "Role": 8,
+      "Stance": 7,
+      "SocialMove": 8,
+      "Emotion": 6,
+      "Pattern": 7
+    }
+  }
+}

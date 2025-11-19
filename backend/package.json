@@ -1,0 +1,22 @@
+{
+  "name": "dual-kg-backend",
+  "version": "0.2.0",
+  "description": "Dual-KG backend server for interaction archaeology",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "preload-dataset": "node scripts/preloadDataset.js",
+    "add-tags": "node scripts/addDomainTags.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "openai": "^4.20.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

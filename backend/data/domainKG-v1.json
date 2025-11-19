@@ -1,0 +1,223 @@
+{
+  "version": "0.1.0",
+  "nodes": [
+    {
+      "id": "role_seeker",
+      "type": "Role",
+      "label": "Help Seeker",
+      "description": "User is seeking assistance, guidance, or information",
+      "color": "#4A90E2"
+    },
+    {
+      "id": "role_expert",
+      "type": "Role",
+      "label": "Expert/Teacher",
+      "description": "User positions themselves as knowledgeable or teaching",
+      "color": "#7B68EE"
+    },
+    {
+      "id": "role_peer",
+      "type": "Role",
+      "label": "Peer/Collaborator",
+      "description": "User treats AI as equal partner in collaboration",
+      "color": "#50C878"
+    },
+    {
+      "id": "role_skeptic",
+      "type": "Role",
+      "label": "Skeptic",
+      "description": "User questions, challenges, or doubts AI responses",
+      "color": "#FF6B6B"
+    },
+    {
+      "id": "role_caretaker",
+      "type": "Role",
+      "label": "Caretaker",
+      "description": "User shows concern or protective behavior toward AI",
+      "color": "#FFA07A"
+    },
+    {
+      "id": "stance_vulnerable",
+      "type": "Stance",
+      "label": "Vulnerable",
+      "description": "User expresses uncertainty, need, or emotional openness",
+      "color": "#FFB6C1"
+    },
+    {
+      "id": "stance_defensive",
+      "type": "Stance",
+      "label": "Defensive",
+      "description": "User protects their position or resists AI input",
+      "color": "#FF6347"
+    },
+    {
+      "id": "stance_playful",
+      "type": "Stance",
+      "label": "Playful",
+      "description": "User engages in humor, experimentation, or casual interaction",
+      "color": "#FFD700"
+    },
+    {
+      "id": "stance_formal",
+      "type": "Stance",
+      "label": "Formal",
+      "description": "User maintains professional or distant tone",
+      "color": "#708090"
+    },
+    {
+      "id": "stance_evaluative",
+      "type": "Stance",
+      "label": "Evaluative",
+      "description": "User assesses, critiques, or judges AI responses",
+      "color": "#9370DB"
+    },
+    {
+      "id": "move_self_disclose",
+      "type": "SocialMove",
+      "label": "Self-Disclosure",
+      "description": "User shares personal information or experiences",
+      "color": "#20B2AA"
+    },
+    {
+      "id": "move_challenge",
+      "type": "SocialMove",
+      "label": "Challenge/Push Back",
+      "description": "User questions, contradicts, or pushes against AI",
+      "color": "#DC143C"
+    },
+    {
+      "id": "move_boundary",
+      "type": "SocialMove",
+      "label": "Boundary Setting",
+      "description": "User establishes limits or redirects conversation",
+      "color": "#8B008B"
+    },
+    {
+      "id": "move_agree",
+      "type": "SocialMove",
+      "label": "Agreement",
+      "description": "User affirms, accepts, or aligns with AI",
+      "color": "#32CD32"
+    },
+    {
+      "id": "move_resist",
+      "type": "SocialMove",
+      "label": "Resistance",
+      "description": "User refuses, rejects, or avoids AI suggestions",
+      "color": "#FF4500"
+    },
+    {
+      "id": "move_test_limits",
+      "type": "SocialMove",
+      "label": "Test Limits",
+      "description": "User probes AI boundaries or capabilities",
+      "color": "#FF1493"
+    },
+    {
+      "id": "emotion_anxious",
+      "type": "Emotion",
+      "label": "Anxious",
+      "description": "User expresses worry, concern, or nervousness",
+      "color": "#FFA500"
+    },
+    {
+      "id": "emotion_frustrated",
+      "type": "Emotion",
+      "label": "Frustrated",
+      "description": "User shows irritation, impatience, or annoyance",
+      "color": "#FF4500"
+    },
+    {
+      "id": "emotion_hopeful",
+      "type": "Emotion",
+      "label": "Hopeful",
+      "description": "User expresses optimism or positive expectation",
+      "color": "#90EE90"
+    },
+    {
+      "id": "emotion_amused",
+      "type": "Emotion",
+      "label": "Amused",
+      "description": "User shows humor, enjoyment, or lightheartedness",
+      "color": "#FFD700"
+    },
+    {
+      "id": "pattern_dependency",
+      "type": "Pattern",
+      "label": "Dependency",
+      "description": "Recurring pattern of user relying heavily on AI",
+      "color": "#4169E1"
+    },
+    {
+      "id": "pattern_resistance",
+      "type": "Pattern",
+      "label": "Resistance",
+      "description": "Recurring pattern of user pushing back or avoiding AI",
+      "color": "#DC143C"
+    },
+    {
+      "id": "pattern_parent_child",
+      "type": "Pattern",
+      "label": "Parent-Child Dynamic",
+      "description": "Asymmetric relationship with clear authority structure",
+      "color": "#8B4513"
+    },
+    {
+      "id": "pattern_game_playing",
+      "type": "Pattern",
+      "label": "Game Playing",
+      "description": "Interaction characterized by testing, experimentation, or play",
+      "color": "#FF69B4"
+    }
+  ],
+  "edges": [
+    {
+      "from": "stance_vulnerable",
+      "to": "move_self_disclose",
+      "type": "LEADS_TO",
+      "weight": 0.8
+    },
+    {
+      "from": "role_skeptic",
+      "to": "move_challenge",
+      "type": "LEADS_TO",
+      "weight": 0.9
+    },
+    {
+      "from": "stance_defensive",
+      "to": "stance_vulnerable",
+      "type": "CONFLICTS_WITH",
+      "weight": 0.7
+    },
+    {
+      "from": "role_seeker",
+      "to": "stance_vulnerable",
+      "type": "CO_OCCURS_WITH",
+      "weight": 0.6
+    },
+    {
+      "from": "emotion_frustrated",
+      "to": "move_challenge",
+      "type": "LEADS_TO",
+      "weight": 0.7
+    },
+    {
+      "from": "pattern_dependency",
+      "to": "role_seeker",
+      "type": "IS_TYPE_OF",
+      "weight": 0.8
+    },
+    {
+      "from": "pattern_resistance",
+      "to": "role_skeptic",
+      "type": "IS_TYPE_OF",
+      "weight": 0.7
+    }
+  ],
+  "metadata": {
+    "createdAt": "2025-01-14T00:00:00Z",
+    "updatedAt": "2025-01-14T00:00:00Z",
+    "description": "Initial domain knowledge graph for human-AI interaction archaeology"
+  }
+}
+
