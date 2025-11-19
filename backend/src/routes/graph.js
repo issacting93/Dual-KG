@@ -1,4 +1,10 @@
 import express from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const router = express.Router();
 
@@ -227,6 +233,26 @@ export function createGraphRoutes(graphManager) {
         error: error.message || 'Failed to list conversations',
         conversations: [] // Return empty array on error
       });
+    }
+  });
+
+  /**
+   * GET /api/graph/role-matrix
+   * Get the 5x5 role matrix data
+   */
+  router.get('/role-matrix', async (req, res) => {
+    try {
+      const roleMatrixPath = path.join(__dirname, '../../data/roleMatrix.json');
+      
+      if (!fs.existsSync(roleMatrixPath)) {
+        return res.status(404).json({ error: 'Role matrix data not found' });
+      }
+
+      const roleMatrixData = JSON.parse(fs.readFileSync(roleMatrixPath, 'utf-8'));
+      res.json(roleMatrixData);
+    } catch (error) {
+      console.error('Error loading role matrix:', error);
+      res.status(500).json({ error: error.message || 'Failed to load role matrix data' });
     }
   });
 

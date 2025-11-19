@@ -6,7 +6,7 @@
 import { useState, useCallback } from 'react';
 import type { ReactNode } from 'react';
 
-export type PaneType = 'chat' | 'timeline' | 'graph' | 'annotation' | 'stats' | 'raw' | 'dataset' | 'emergent-roles';
+export type PaneType = 'chat' | 'timeline' | 'graph' | 'annotation' | 'stats' | 'raw' | 'dataset' | 'emergent-roles' | 'role-matrix';
 
 export interface Pane {
   id: string;

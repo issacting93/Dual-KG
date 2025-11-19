@@ -16,6 +16,7 @@ import { ChatPane } from '../panes/ChatPane';
 import { TimelinePane } from '../panes/TimelinePane';
 import { GraphPane } from '../panes/GraphPane';
 import { DatasetViewerPane } from '../panes/DatasetViewerPane';
+import { RoleMatrixPane } from '../panes/RoleMatrixPane';
 import { EmergentRoleDiscovery } from './analysis/EmergentRoleDiscovery';
 import { LayerDetailModal } from './LayerDetailModal';
 import { createLayerSelections } from '../utils/layerOrganization';
@@ -373,14 +374,41 @@ export function BaseApp({
           availableConversationIds={availableConversations.map(c => c.conversationId)}
         />;
         break;
+      case 'role-matrix':
+        content = <RoleMatrixPane 
+          selectedRoleId={selectedNodeId}
+          onRoleSelect={(role) => {
+            // Find the corresponding node in domainGraph if it exists
+            const matchingNode = domainGraph.nodes.find(n => 
+              n.label?.toLowerCase() === role.label.toLowerCase() ||
+              n.id === role.roleId
+            );
+            if (matchingNode) {
+              setSelectedNodeId(matchingNode.id);
+            }
+          }}
+        />;
+        break;
       default:
         return;
     }
 
+    const paneTitles: Record<PaneType, string> = {
+      'chat': 'Chat',
+      'timeline': 'Timeline',
+      'graph': '3D Graph',
+      'annotation': 'Annotations',
+      'stats': 'Statistics',
+      'raw': 'Raw Data',
+      'dataset': 'Dataset Viewer',
+      'emergent-roles': 'Emergent Roles',
+      'role-matrix': 'Role Matrix (5×5)'
+    };
+
     setPanes(prev => [...prev, {
       id: paneId,
       type,
-      title: type.charAt(0).toUpperCase() + type.slice(1),
+      title: paneTitles[type] || type.charAt(0).toUpperCase() + type.slice(1),
       content
     }]);
     setCommandPaletteOpen(false);
@@ -440,6 +468,13 @@ export function BaseApp({
       category: 'View',
       icon: '🕸️',
       action: () => handleOpenPane('graph')
+    },
+    {
+      id: 'open-role-matrix',
+      label: 'Open Role Matrix (5×5 Grid)',
+      category: 'View',
+      icon: '⚡',
+      action: () => handleOpenPane('role-matrix')
     },
     {
       id: 'open-emergent-roles',

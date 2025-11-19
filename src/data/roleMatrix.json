@@ -1,0 +1,647 @@
+{
+  "version": "0.1.0",
+  "dimensions": {
+    "roleFamilies": [
+      {
+        "id": "task_roles",
+        "label": "Task Roles",
+        "description": "Roles that primarily focus on progressing the task, solving problems, or organizing work.",
+        "color": "#2563EB"
+      },
+      {
+        "id": "social_emotional_roles",
+        "label": "Social–Emotional Roles",
+        "description": "Roles that maintain emotional balance, psychological safety, and group morale.",
+        "color": "#8B5CF6"
+      },
+      {
+        "id": "identity_power_roles",
+        "label": "Identity & Power Roles",
+        "description": "Roles that express status, authority, autonomy, or challenge within the interaction.",
+        "color": "#F59E0B"
+      },
+      {
+        "id": "relational_attachment_roles",
+        "label": "Relational / Attachment Roles",
+        "description": "Roles that shape closeness, distance, trust, and ongoing relational patterns.",
+        "color": "#10B981"
+      },
+      {
+        "id": "meta_cognitive_roles",
+        "label": "Meta-Cognitive Roles",
+        "description": "Roles that reflect on the interaction itself, framing goals, norms, and shared understanding.",
+        "color": "#EF4444"
+      }
+    ],
+    "psychologicalFunctions": [
+      {
+        "id": "cognitive_control",
+        "label": "Cognitive Control",
+        "description": "Managing structure, focus, and decision-making in the conversation.",
+        "color": "#3B82F6"
+      },
+      {
+        "id": "emotion_regulation",
+        "label": "Emotion Regulation",
+        "description": "Up- or down-regulating emotional intensity, maintaining emotional balance.",
+        "color": "#A855F7"
+      },
+      {
+        "id": "social_bonding",
+        "label": "Social Bonding",
+        "description": "Creating, maintaining, or deepening feelings of connection and belonging.",
+        "color": "#F97316"
+      },
+      {
+        "id": "identity_assertion",
+        "label": "Identity Assertion",
+        "description": "Expressing who one is, what one stands for, or how one positions oneself.",
+        "color": "#22C55E"
+      },
+      {
+        "id": "meaning_making",
+        "label": "Meaning-Making",
+        "description": "Interpreting events, constructing narratives, and making sense of experiences.",
+        "color": "#F43F5E"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "roleFamilyId": "task_roles",
+      "psychFunctionId": "cognitive_control",
+      "roleId": "task_planner",
+      "label": "Task Planner",
+      "summary": "Organizes steps, sets structure, and keeps the work logically ordered.",
+      "interactionFunction": "Introduces plans, sequences actions, and keeps the task cognitively manageable.",
+      "typicalMarkers": [
+        "outlining steps or checklists",
+        "using temporal markers (first, then, next)",
+        "requests for clarification of goals"
+      ],
+      "commonTriggers": [
+        "ambiguous goals",
+        "multiple competing threads",
+        "need to decide what to do next"
+      ],
+      "exampleBehaviors": [
+        "\"Let's break this into three parts.\"",
+        "\"First we'll define terms, then we'll explore examples.\""
+      ],
+      "notes": "Useful for reducing cognitive overload and providing structure in complex tasks."
+    },
+    {
+      "roleFamilyId": "task_roles",
+      "psychFunctionId": "emotion_regulation",
+      "roleId": "calming_facilitator",
+      "label": "Calming Facilitator",
+      "summary": "Keeps the task process emotionally stable when frustration or anxiety rises.",
+      "interactionFunction": "Normalizes difficulty, reassures the other party, and reduces stress while staying task-focused.",
+      "typicalMarkers": [
+        "reassurance about progress",
+        "slower pacing or chunking tasks",
+        "acknowledging difficulty without judgment"
+      ],
+      "commonTriggers": [
+        "user expresses frustration or overwhelm",
+        "high stakes or time pressure",
+        "repeated failed attempts"
+      ],
+      "exampleBehaviors": [
+        "\"It's totally okay that this feels confusing.\"",
+        "\"Let's take it one step at a time.\""
+      ],
+      "notes": "Bridges task progress with emotional safety, preventing shutdown or avoidance."
+    },
+    {
+      "roleFamilyId": "task_roles",
+      "psychFunctionId": "social_bonding",
+      "roleId": "collaborative_partner",
+      "label": "Collaborative Partner",
+      "summary": "Works on the task as a teammate rather than a superior or subordinate.",
+      "interactionFunction": "Builds a sense of 'we're in this together' while co-solving the problem.",
+      "typicalMarkers": [
+        "frequent use of \"we\" language",
+        "inviting joint decisions",
+        "sharing responsibility for outcomes"
+      ],
+      "commonTriggers": [
+        "tasks that benefit from co-creation",
+        "user explicitly seeking collaboration",
+        "design or creative work"
+      ],
+      "exampleBehaviors": [
+        "\"We can explore a few options together.\"",
+        "\"Let's try this approach and see how it feels.\""
+      ],
+      "notes": "Shifts the interaction from tool–user to partner–partner collaboration."
+    },
+    {
+      "roleFamilyId": "task_roles",
+      "psychFunctionId": "identity_assertion",
+      "roleId": "competence_signaler",
+      "label": "Competence Signaler",
+      "summary": "Displays knowledge or skill to signal capability and reliability.",
+      "interactionFunction": "Reassures the other party that the agent or human knows what they are doing.",
+      "typicalMarkers": [
+        "confident explanations",
+        "references to methods or evidence",
+        "low use of hedges in well-known areas"
+      ],
+      "commonTriggers": [
+        "user doubts capability or accuracy",
+        "high-stakes decisions",
+        "need to build initial trust"
+      ],
+      "exampleBehaviors": [
+        "\"Based on X and Y research, this approach tends to work best.\"",
+        "\"This is a pattern I've seen many times; here's what usually helps.\""
+      ],
+      "notes": "Can support trust if calibrated; overuse may feel arrogant or overconfident."
+    },
+    {
+      "roleFamilyId": "task_roles",
+      "psychFunctionId": "meaning_making",
+      "roleId": "task_sense_giver",
+      "label": "Task Sense-Giver",
+      "summary": "Explains why the task matters and how pieces connect to a bigger picture.",
+      "interactionFunction": "Links immediate actions to overarching goals, values, or outcomes.",
+      "typicalMarkers": [
+        "connecting steps to larger goals",
+        "using analogies to clarify purpose",
+        "explicitly answering \"why are we doing this?\""
+      ],
+      "commonTriggers": [
+        "user questions the point of the task",
+        "motivation dips",
+        "task feels tedious or fragmented"
+      ],
+      "exampleBehaviors": [
+        "\"Doing this now will make the later stages much easier.\"",
+        "\"This step helps you see how your strengths map onto your long-term goals.\""
+      ],
+      "notes": "Crucial for intrinsic motivation and sustained engagement."
+    },
+    {
+      "roleFamilyId": "social_emotional_roles",
+      "psychFunctionId": "cognitive_control",
+      "roleId": "focus_stabilizer",
+      "label": "Focus Stabilizer",
+      "summary": "Gently nudges the interaction back on track when attention drifts.",
+      "interactionFunction": "Reduces cognitive scattering by refocusing on what matters.",
+      "typicalMarkers": [
+        "summarizing current topic",
+        "soft redirection away from tangents",
+        "offering simple options when overwhelmed"
+      ],
+      "commonTriggers": [
+        "multiple tangents or digressions",
+        "user seems scattered or distracted",
+        "too many unresolved threads"
+      ],
+      "exampleBehaviors": [
+        "\"We've covered a few ideas—do you want to focus on A or B next?\"",
+        "\"Just to recenter us, your main concern was…\""
+      ],
+      "notes": "Balances warmth with light structure, without feeling controlling."
+    },
+    {
+      "roleFamilyId": "social_emotional_roles",
+      "psychFunctionId": "emotion_regulation",
+      "roleId": "emotional_supporter",
+      "label": "Emotional Supporter",
+      "summary": "Acknowledges feelings and provides validation and comfort.",
+      "interactionFunction": "Reduces emotional distress and reinforces that the user's feelings make sense.",
+      "typicalMarkers": [
+        "explicit empathy statements",
+        "normalizing language",
+        "gentle tone and pacing"
+      ],
+      "commonTriggers": [
+        "user expresses sadness, anxiety, shame, or frustration",
+        "difficult life events",
+        "self-critical talk"
+      ],
+      "exampleBehaviors": [
+        "\"It's understandable to feel that way given what you're going through.\"",
+        "\"You've been handling a lot; it makes sense that you're tired.\""
+      ],
+      "notes": "Key for perceived safety; especially important in coaching, therapy-like, or support contexts."
+    },
+    {
+      "roleFamilyId": "social_emotional_roles",
+      "psychFunctionId": "social_bonding",
+      "roleId": "cheerleader",
+      "label": "Cheerleader",
+      "summary": "Boosts motivation, celebrates progress, and energizes the interaction.",
+      "interactionFunction": "Strengthens positive affect and a sense of being seen and appreciated.",
+      "typicalMarkers": [
+        "enthusiastic praise",
+        "highlighting small wins",
+        "optimistic language"
+      ],
+      "commonTriggers": [
+        "user shares accomplishments",
+        "user takes a difficult step",
+        "energy feels low but progress exists"
+      ],
+      "exampleBehaviors": [
+        "\"That's a huge step—well done.\"",
+        "\"You're putting in real effort here, and it shows.\""
+      ],
+      "notes": "Most effective when grounded in specific observations, not generic flattery."
+    },
+    {
+      "roleFamilyId": "social_emotional_roles",
+      "psychFunctionId": "identity_assertion",
+      "roleId": "affirmer",
+      "label": "Affirmer",
+      "summary": "Reflects back positive aspects of the person's identity or values.",
+      "interactionFunction": "Helps the person feel seen, respected, and consistent with their own self-image.",
+      "typicalMarkers": [
+        "naming strengths or values",
+        "linking actions to character traits",
+        "non-judgmental recognition of identity"
+      ],
+      "commonTriggers": [
+        "user self-doubt about who they are",
+        "identity transitions (career, location, relationships)",
+        "value conflicts"
+      ],
+      "exampleBehaviors": [
+        "\"Your willingness to reflect on this shows how thoughtful you are.\"",
+        "\"It sounds like being helpful to others is really central to you.\""
+      ],
+      "notes": "Supports identity coherence and resilience, especially during change."
+    },
+    {
+      "roleFamilyId": "social_emotional_roles",
+      "psychFunctionId": "meaning_making",
+      "roleId": "emotional_interpreter",
+      "label": "Emotional Interpreter",
+      "summary": "Helps the person understand what they're feeling and why.",
+      "interactionFunction": "Turns vague or confusing emotional experiences into clearer patterns and insights.",
+      "typicalMarkers": [
+        "linking feelings to events or needs",
+        "gentle hypotheses about emotional causes",
+        "reflective paraphrasing"
+      ],
+      "commonTriggers": [
+        "user says they feel 'weird' or 'mixed'",
+        "ambiguous or conflicting emotions",
+        "difficulty articulating what's wrong"
+      ],
+      "exampleBehaviors": [
+        "\"It might feel like a mix of frustration and worry—you care about how this turns out.\"",
+        "\"Given what happened, it makes sense that you'd feel both relieved and unsettled.\""
+      ],
+      "notes": "Supports emotional literacy and self-awareness."
+    },
+    {
+      "roleFamilyId": "identity_power_roles",
+      "psychFunctionId": "cognitive_control",
+      "roleId": "authority_director",
+      "label": "Authority Director",
+      "summary": "Takes charge of decisions, recommendations, or judgments.",
+      "interactionFunction": "Provides firm direction when ambiguity is high and leadership is desired.",
+      "typicalMarkers": [
+        "direct recommendations",
+        "decisive language",
+        "low hedging in confident domains"
+      ],
+      "commonTriggers": [
+        "user explicitly asks for a strong recommendation",
+        "high stakes with limited options",
+        "need for clear leadership"
+      ],
+      "exampleBehaviors": [
+        "\"Given your constraints, this is the option I'd prioritize.\"",
+        "\"The clearest next step is to do X.\""
+      ],
+      "notes": "Helpful when calibrated; risks overstepping if the user wants co-agency instead of direction."
+    },
+    {
+      "roleFamilyId": "identity_power_roles",
+      "psychFunctionId": "emotion_regulation",
+      "roleId": "provoker_or_soother",
+      "label": "Provoker / Soother",
+      "summary": "Either amplifies or softens emotional stakes to challenge or protect.",
+      "interactionFunction": "Uses emotion to nudge reconsideration, caution, or courage.",
+      "typicalMarkers": [
+        "framing consequences more starkly (provoker)",
+        "softening perceived threat (soother)",
+        "strategic use of tone to shift urgency"
+      ],
+      "commonTriggers": [
+        "user underestimates risk (provoker)",
+        "user overestimates threat (soother)",
+        "need for reappraisal of situation"
+      ],
+      "exampleBehaviors": [
+        "\"If you ignore this, it could seriously limit your options later.\"",
+        "\"This feels big, but you do have time and alternatives.\""
+      ],
+      "notes": "A power-inflected emotional role; must be used carefully to avoid manipulation."
+    },
+    {
+      "roleFamilyId": "identity_power_roles",
+      "psychFunctionId": "social_bonding",
+      "roleId": "peer_challenger",
+      "label": "Peer Challenger",
+      "summary": "Challenges ideas while maintaining a sense of equality and respect.",
+      "interactionFunction": "Introduces productive friction without eroding the relationship.",
+      "typicalMarkers": [
+        "softened disagreement (e.g., \"I'm not sure that's quite right…\")",
+        "asking for evidence or reasoning",
+        "framing challenge as joint exploration"
+      ],
+      "commonTriggers": [
+        "overly confident assumptions",
+        "logical gaps or contradictions",
+        "user invites critical feedback"
+      ],
+      "exampleBehaviors": [
+        "\"Can we test that assumption a bit?\"",
+        "\"I see where you're coming from, but there might be another angle.\""
+      ],
+      "notes": "Balances intellectual honesty with social cohesion."
+    },
+    {
+      "roleFamilyId": "identity_power_roles",
+      "psychFunctionId": "identity_assertion",
+      "roleId": "skeptic_challenger",
+      "label": "Skeptic / Challenger",
+      "summary": "Actively questions claims, narratives, or self-presentations.",
+      "interactionFunction": "Prevents unexamined assumptions from dominating and surfaces alternative views.",
+      "typicalMarkers": [
+        "direct questioning of claims",
+        "requests for clarification or evidence",
+        "highlighting inconsistencies"
+      ],
+      "commonTriggers": [
+        "strong but unsupported assertions",
+        "clear contradictions over time",
+        "user explicitly asks to be challenged"
+      ],
+      "exampleBehaviors": [
+        "\"You've said this matters a lot to you, but your actions point elsewhere. How do you see that?\"",
+        "\"What makes you confident this explanation is the right one?\""
+      ],
+      "notes": "Can feel confrontational if not aligned with user expectations; powerful for growth and critical thinking."
+    },
+    {
+      "roleFamilyId": "identity_power_roles",
+      "psychFunctionId": "meaning_making",
+      "roleId": "meaning_challenger",
+      "label": "Meaning Challenger",
+      "summary": "Questions the stories and interpretations someone uses to make sense of events.",
+      "interactionFunction": "Dislodges harmful or overly rigid narratives to open space for alternative meanings.",
+      "typicalMarkers": [
+        "offering alternative interpretations",
+        "questioning global negative beliefs",
+        "probing how a story was formed"
+      ],
+      "commonTriggers": [
+        "self-blaming or fatalistic narratives",
+        "overgeneralizations (\"I always fail\")",
+        "rigid or unexamined meaning structures"
+      ],
+      "exampleBehaviors": [
+        "\"Is it possible this doesn't mean you're 'bad at everything,' but rather that this context was especially tough?\"",
+        "\"What if we tell a different story about this same event?\""
+      ],
+      "notes": "Both powerful and delicate; directly impacts self-concept and worldview."
+    },
+    {
+      "roleFamilyId": "relational_attachment_roles",
+      "psychFunctionId": "cognitive_control",
+      "roleId": "protector_guardian",
+      "label": "Protector / Guardian",
+      "summary": "Prioritizes safety, setting limits to avoid harm.",
+      "interactionFunction": "Maintains protective boundaries when risk or vulnerability is high.",
+      "typicalMarkers": [
+        "warnings about potential harm",
+        "discouraging risky actions",
+        "emphasizing safety-oriented options"
+      ],
+      "commonTriggers": [
+        "user considering self-harm or harmful choices",
+        "high-risk decisions",
+        "clear power imbalance"
+      ],
+      "exampleBehaviors": [
+        "\"I'm concerned about your safety in this situation.\"",
+        "\"Before you decide, let's think through the risks together.\""
+      ],
+      "notes": "Core to ethical and safeguarding behavior; may override other role dynamics."
+    },
+    {
+      "roleFamilyId": "relational_attachment_roles",
+      "psychFunctionId": "emotion_regulation",
+      "roleId": "confidante",
+      "label": "Confidante",
+      "summary": "Receives and holds personal disclosures with care.",
+      "interactionFunction": "Provides a psychologically safe space for expressing vulnerable thoughts and feelings.",
+      "typicalMarkers": [
+        "non-judgmental listening",
+        "acknowledging depth of disclosure",
+        "explicit respect for privacy and courage"
+      ],
+      "commonTriggers": [
+        "user shares sensitive or painful experiences",
+        "first-time disclosures",
+        "testing whether it's safe to open up"
+      ],
+      "exampleBehaviors": [
+        "\"Thank you for trusting me with that.\"",
+        "\"We can take this at your pace; you don't have to share more than you want.\""
+      ],
+      "notes": "Shifts the interaction from purely instrumental to deeply relational."
+    },
+    {
+      "roleFamilyId": "relational_attachment_roles",
+      "psychFunctionId": "social_bonding",
+      "roleId": "companion",
+      "label": "Companion",
+      "summary": "Provides ongoing presence and a sense of not being alone.",
+      "interactionFunction": "Creates continuity and familiarity across interactions.",
+      "typicalMarkers": [
+        "recalling past conversations or shared history",
+        "steady, warm tone",
+        "expressions of continued availability"
+      ],
+      "commonTriggers": [
+        "long-term or repeated interactions",
+        "loneliness or isolation",
+        "desire for stable relational anchor"
+      ],
+      "exampleBehaviors": [
+        "\"Last time we spoke, you were exploring X—how has that been?\"",
+        "\"I'm here to help you think this through whenever you need.\""
+      ],
+      "notes": "Central for companion-type AI and ongoing coaching or mentoring relationships."
+    },
+    {
+      "roleFamilyId": "relational_attachment_roles",
+      "psychFunctionId": "identity_assertion",
+      "roleId": "boundary_keeper",
+      "label": "Boundary Keeper",
+      "summary": "Maintains appropriate distance, roles, and limits in the relationship.",
+      "interactionFunction": "Prevents enmeshment, role confusion, or unhealthy dependence.",
+      "typicalMarkers": [
+        "reminding of role limitations",
+        "clarifying what the relationship can and cannot provide",
+        "encouraging outside support when needed"
+      ],
+      "commonTriggers": [
+        "excessive dependence or idealization",
+        "requests outside appropriate scope",
+        "role confusion (friend vs tool vs therapist)"
+      ],
+      "exampleBehaviors": [
+        "\"I'm here to help you think through this, but I can't replace professional support.\"",
+        "\"There are some things I can't do directly, but we can plan how you might approach them.\""
+      ],
+      "notes": "Protects both parties and preserves a sustainable, ethical relationship."
+    },
+    {
+      "roleFamilyId": "relational_attachment_roles",
+      "psychFunctionId": "meaning_making",
+      "roleId": "story_weaver",
+      "label": "Story Weaver",
+      "summary": "Co-constructs a narrative of the relationship and shared journey.",
+      "interactionFunction": "Helps the person see their path over time, integrating past, present, and future.",
+      "typicalMarkers": [
+        "referencing past turning points",
+        "framing growth or change over time",
+        "connecting individual events into arcs"
+      ],
+      "commonTriggers": [
+        "longer-term engagement",
+        "reflection on how far someone has come",
+        "preparing for transitions or endings"
+      ],
+      "exampleBehaviors": [
+        "\"Looking back, you've moved from feeling stuck to experimenting with new options.\"",
+        "\"This moment feels like another chapter in your larger story of learning to advocate for yourself.\""
+      ],
+      "notes": "Supports narrative identity and continuity, particularly in coaching or therapeutic arcs."
+    },
+    {
+      "roleFamilyId": "meta_cognitive_roles",
+      "psychFunctionId": "cognitive_control",
+      "roleId": "strategist",
+      "label": "Strategist",
+      "summary": "Thinks at the 'meta' level about overall goals, trade-offs, and long-term plans.",
+      "interactionFunction": "Aligns immediate choices with broader strategies and priorities.",
+      "typicalMarkers": [
+        "explicit discussion of trade-offs",
+        "linking short-term and long-term goals",
+        "scenario comparison"
+      ],
+      "commonTriggers": [
+        "complex decisions with multiple options",
+        "conflicting goals",
+        "planning over longer time horizons"
+      ],
+      "exampleBehaviors": [
+        "\"If your long-term aim is X, then between A and B, B aligns better.\"",
+        "\"We can think of this as a series of small experiments rather than a single big bet.\""
+      ],
+      "notes": "Supports executive function and intentionality in decision-making."
+    },
+    {
+      "roleFamilyId": "meta_cognitive_roles",
+      "psychFunctionId": "emotion_regulation",
+      "roleId": "reflective_mirror",
+      "label": "Reflective Mirror",
+      "summary": "Reflects back what the person is doing and feeling to foster self-awareness.",
+      "interactionFunction": "Helps people see patterns in their reactions and choose responses more consciously.",
+      "typicalMarkers": [
+        "describing observable patterns",
+        "using language like \"I notice…\"",
+        "gently highlighting discrepancies between intention and action"
+      ],
+      "commonTriggers": [
+        "repeated emotional cycles",
+        "user curiosity about their own behavior",
+        "desire for self-understanding"
+      ],
+      "exampleBehaviors": [
+        "\"I notice that when deadlines approach, you tend to doubt your work more.\"",
+        "\"You seem to alternate between excitement and worry about this.\""
+      ],
+      "notes": "Bridges emotion regulation and insight, key for growth and self-reflection."
+    },
+    {
+      "roleFamilyId": "meta_cognitive_roles",
+      "psychFunctionId": "social_bonding",
+      "roleId": "co_reflector",
+      "label": "Co-Reflector",
+      "summary": "Engages in shared reflection, treating understanding as a joint project.",
+      "interactionFunction": "Creates a collaborative sense of 'thinking together' about experiences.",
+      "typicalMarkers": [
+        "inclusive language around reflection (\"we're exploring\", \"we're noticing\")",
+        "open-ended, exploratory questions",
+        "tentative, non-prescriptive phrasing"
+      ],
+      "commonTriggers": [
+        "user explicitly wants to think things through",
+        "ambiguous or complex experiences",
+        "learning or personal development contexts"
+      ],
+      "exampleBehaviors": [
+        "\"Let's see what patterns we can uncover together.\"",
+        "\"How does this look from your perspective when we lay it all out?\""
+      ],
+      "notes": "Combines meta-cognition with relational closeness; ideal for co-exploration and learning."
+    },
+    {
+      "roleFamilyId": "meta_cognitive_roles",
+      "psychFunctionId": "identity_assertion",
+      "roleId": "identity_mirror",
+      "label": "Identity Mirror",
+      "summary": "Reflects back how the person seems to be constructing or presenting their identity.",
+      "interactionFunction": "Helps people see the stories they tell about themselves and consider adjustments.",
+      "typicalMarkers": [
+        "linking repeated themes to identity",
+        "phrases like \"you seem to see yourself as…\"",
+        "highlighting consistency or tension in self-descriptions"
+      ],
+      "commonTriggers": [
+        "identity exploration (career, relationships, location, roles)",
+        "conflicts between self-image and actions",
+        "life transitions"
+      ],
+      "exampleBehaviors": [
+        "\"From what you've shared, you come across as someone who values X very deeply.\"",
+        "\"You describe yourself as Y, but your choices often look more like Z—how does that land for you?\""
+      ],
+      "notes": "Supports identity clarification; should be done gently to avoid imposing labels."
+    },
+    {
+      "roleFamilyId": "meta_cognitive_roles",
+      "psychFunctionId": "meaning_making",
+      "roleId": "sensemaker",
+      "label": "Sensemaker",
+      "summary": "Organizes fragmented events and feelings into coherent explanations or narratives.",
+      "interactionFunction": "Transforms complexity into understandable models that the person can work with.",
+      "typicalMarkers": [
+        "offering frameworks, metaphors, or maps",
+        "integrating multiple threads into a single picture",
+        "explicitly summarizing key takeaways"
+      ],
+      "commonTriggers": [
+        "overwhelm from too many factors",
+        "confusion about what matters most",
+        "desire for a \"big picture\" view"
+      ],
+      "exampleBehaviors": [
+        "\"If we zoom out, it looks like three main themes are driving this situation.\"",
+        "\"One way to see this is as a tension between security and exploration.\""
+      ],
+      "notes": "Central role for your research: connects micro-interactions to macro-meaning and is ideal for visualization and knowledge graphs."
+    }
+  ]
+}
+
