@@ -8,6 +8,7 @@ import { createGraphRoutes } from './routes/graph.js';
 import { createChatRoutes } from './routes/chat.js';
 import testRoutes from './routes/test.js';
 import emergentRolesRoutes from './routes/emergentRoles.js';
+import roleEmergenceRoutes from './routes/roleEmergence.js';
 
 // Load environment variables
 dotenv.config();
@@ -41,6 +42,7 @@ app.use('/api/graph', createGraphRoutes(graphManager));
 app.use('/api/chat', createChatRoutes(contextBuilder, llmClient, graphManager));
 app.use('/api/test', testRoutes);
 app.use('/api/emergent-roles', emergentRolesRoutes);
+app.use('/api/role-emergence', roleEmergenceRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

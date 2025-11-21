@@ -88,7 +88,17 @@
         "\"Let's break this into three parts.\"",
         "\"First we'll define terms, then we'll explore examples.\""
       ],
-      "notes": "Useful for reducing cognitive overload and providing structure in complex tasks."
+      "notes": "Useful for reducing cognitive overload and providing structure in complex tasks.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Task planning is a common, low-stakes role that exists in both human-human and human-AI contexts with minimal ethical constraints.",
+        "humanConstraints": [
+          "Time and availability limitations",
+          "May require negotiation of priorities"
+        ]
+      }
     },
     {
       "roleFamilyId": "task_roles",
@@ -111,7 +121,18 @@
         "\"It's totally okay that this feels confusing.\"",
         "\"Let's take it one step at a time.\""
       ],
-      "notes": "Bridges task progress with emotional safety, preventing shutdown or avoidance."
+      "notes": "Bridges task progress with emotional safety, preventing shutdown or avoidance.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Requires emotional labor to maintain calm while facilitating tasks. In human-human, the facilitator has their own emotional limits and needs breaks.",
+        "humanConstraints": [
+          "Facilitator has their own emotional capacity limits",
+          "Cannot provide unlimited calming without burnout",
+          "May need their own support during stressful facilitation"
+        ]
+      }
     },
     {
       "roleFamilyId": "task_roles",
@@ -134,7 +155,19 @@
         "\"We can explore a few options together.\"",
         "\"Let's try this approach and see how it feels.\""
       ],
-      "notes": "Shifts the interaction from tool–user to partner–partner collaboration."
+      "notes": "Shifts the interaction from tool–user to partner–partner collaboration.",
+      "constraint": {
+        "level": "medium",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human collaboration, both parties must contribute effort and expertise. In human-AI, the AI provides collaborative framing without reciprocal needs or genuine co-ownership.",
+        "humanConstraints": [
+          "Requires reciprocal effort from both parties",
+          "Both partners have stakes in the outcome",
+          "Credit and recognition must be shared",
+          "Both can withdraw from collaboration"
+        ]
+      }
     },
     {
       "roleFamilyId": "task_roles",
@@ -157,7 +190,18 @@
         "\"Based on X and Y research, this approach tends to work best.\"",
         "\"This is a pattern I've seen many times; here's what usually helps.\""
       ],
-      "notes": "Can support trust if calibrated; overuse may feel arrogant or overconfident."
+      "notes": "Can support trust if calibrated; overuse may feel arrogant or overconfident.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Signaling competence is common in both contexts with minimal ethical constraints, though in human-human it can create status competition or threaten others' competence.",
+        "humanConstraints": [
+          "May create status competition",
+          "Can threaten others' sense of competence",
+          "Social norms around humility vs. self-promotion"
+        ]
+      }
     },
     {
       "roleFamilyId": "task_roles",
@@ -180,7 +224,17 @@
         "\"Doing this now will make the later stages much easier.\"",
         "\"This step helps you see how your strengths map onto your long-term goals.\""
       ],
-      "notes": "Crucial for intrinsic motivation and sustained engagement."
+      "notes": "Crucial for intrinsic motivation and sustained engagement.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Explaining task meaning and purpose is a common role with minimal ethical constraints in both human-human and human-AI contexts.",
+        "humanConstraints": [
+          "Requires genuine understanding of goals",
+          "May need to negotiate different interpretations of meaning"
+        ]
+      }
     },
     {
       "roleFamilyId": "social_emotional_roles",
@@ -203,7 +257,17 @@
         "\"We've covered a few ideas—do you want to focus on A or B next?\"",
         "\"Just to recenter us, your main concern was…\""
       ],
-      "notes": "Balances warmth with light structure, without feeling controlling."
+      "notes": "Balances warmth with light structure, without feeling controlling.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Providing light structure and gentle redirection is a common role with minimal ethical constraints in both contexts.",
+        "humanConstraints": [
+          "Must balance guidance with autonomy",
+          "Can be perceived as controlling if overused"
+        ]
+      }
     },
     {
       "roleFamilyId": "social_emotional_roles",
@@ -226,7 +290,19 @@
         "\"It's understandable to feel that way given what you're going through.\"",
         "\"You've been handling a lot; it makes sense that you're tired.\""
       ],
-      "notes": "Key for perceived safety; especially important in coaching, therapy-like, or support contexts."
+      "notes": "Key for perceived safety; especially important in coaching, therapy-like, or support contexts.",
+      "constraint": {
+        "level": "high",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, emotional support requires boundaries and can be exhausting. In AI, users can demand unlimited support without reciprocity, collapsing the role.",
+        "humanConstraints": [
+          "Support provider can experience burnout",
+          "Reciprocal emotional needs must be acknowledged",
+          "Professional boundaries in therapeutic contexts",
+          "Time and energy limitations"
+        ]
+      }
     },
     {
       "roleFamilyId": "social_emotional_roles",
@@ -249,7 +325,19 @@
         "\"That's a huge step—well done.\"",
         "\"You're putting in real effort here, and it shows.\""
       ],
-      "notes": "Most effective when grounded in specific observations, not generic flattery."
+      "notes": "Most effective when grounded in specific observations, not generic flattery.",
+      "constraint": {
+        "level": "medium",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, cheerleading requires emotional energy and can become exhausting. The cheerleader also needs encouragement. In human-AI, unlimited enthusiasm is possible without reciprocal needs.",
+        "humanConstraints": [
+          "Cheerleader can experience emotional fatigue",
+          "Requires reciprocal appreciation or recognition",
+          "Cannot sustain unlimited enthusiasm",
+          "May need their own motivation and support"
+        ]
+      }
     },
     {
       "roleFamilyId": "social_emotional_roles",
@@ -272,7 +360,19 @@
         "\"Your willingness to reflect on this shows how thoughtful you are.\"",
         "\"It sounds like being helpful to others is really central to you.\""
       ],
-      "notes": "Supports identity coherence and resilience, especially during change."
+      "notes": "Supports identity coherence and resilience, especially during change.",
+      "constraint": {
+        "level": "medium",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, affirmation requires genuine observation and emotional presence. It is reciprocal—both parties affirm each other. In human-AI, one-way validation without reciprocal affirmation of the AI.",
+        "humanConstraints": [
+          "Requires genuine observation and presence",
+          "Affirmation is typically reciprocal",
+          "Can become emotionally taxing if one-sided",
+          "Must be authentic to be effective"
+        ]
+      }
     },
     {
       "roleFamilyId": "social_emotional_roles",
@@ -295,7 +395,19 @@
         "\"It might feel like a mix of frustration and worry—you care about how this turns out.\"",
         "\"Given what happened, it makes sense that you'd feel both relieved and unsettled.\""
       ],
-      "notes": "Supports emotional literacy and self-awareness."
+      "notes": "Supports emotional literacy and self-awareness.",
+      "constraint": {
+        "level": "high",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, interpreting emotions requires deep attunement and emotional labor. The interpreter has their own feelings that may interfere. In human-AI, unlimited interpretation without the AI having feelings to manage.",
+        "humanConstraints": [
+          "Requires significant emotional attunement and energy",
+          "Interpreter's own emotions may cloud interpretation",
+          "Can be exhausting without reciprocal emotional support",
+          "Professional boundaries needed in therapeutic contexts"
+        ]
+      }
     },
     {
       "roleFamilyId": "identity_power_roles",
@@ -318,7 +430,19 @@
         "\"Given your constraints, this is the option I'd prioritize.\"",
         "\"The clearest next step is to do X.\""
       ],
-      "notes": "Helpful when calibrated; risks overstepping if the user wants co-agency instead of direction."
+      "notes": "Helpful when calibrated; risks overstepping if the user wants co-agency instead of direction.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, authority requires accountability and consequences for bad advice. The authority figure has stakes in the outcome. In human-AI, authority without full accountability or personal stakes.",
+        "humanConstraints": [
+          "Authority comes with responsibility and accountability",
+          "Bad advice has reputational and relational consequences",
+          "Authority can be challenged or withdrawn",
+          "Must negotiate authority rather than assume it"
+        ]
+      }
     },
     {
       "roleFamilyId": "identity_power_roles",
@@ -341,7 +465,19 @@
         "\"If you ignore this, it could seriously limit your options later.\"",
         "\"This feels big, but you do have time and alternatives.\""
       ],
-      "notes": "A power-inflected emotional role; must be used carefully to avoid manipulation."
+      "notes": "A power-inflected emotional role; must be used carefully to avoid manipulation.",
+      "constraint": {
+        "level": "high",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "This is a power-inflected role that uses emotional framing strategically. In human-human, manipulation has ethical and relational consequences. Requires trust and boundaries to prevent abuse.",
+        "humanConstraints": [
+          "Risk of manipulation must be managed ethically",
+          "Can damage trust if perceived as manipulative",
+          "Requires genuine care for other's wellbeing",
+          "Social and ethical norms constrain emotional manipulation"
+        ]
+      }
     },
     {
       "roleFamilyId": "identity_power_roles",
@@ -364,7 +500,19 @@
         "\"Can we test that assumption a bit?\"",
         "\"I see where you're coming from, but there might be another angle.\""
       ],
-      "notes": "Balances intellectual honesty with social cohesion."
+      "notes": "Balances intellectual honesty with social cohesion.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "In human-human peer challenge, both parties can challenge each other reciprocally. The challenger is also vulnerable to being challenged. In human-AI, one-way challenge without the AI being genuinely challenged back.",
+        "humanConstraints": [
+          "Challenge is reciprocal—both can challenge each other",
+          "Repeated challenge can erode peer relationship",
+          "Challenger is also vulnerable to counterchallenge",
+          "Must maintain mutual respect and equality"
+        ]
+      }
     },
     {
       "roleFamilyId": "identity_power_roles",
@@ -387,7 +535,19 @@
         "\"You've said this matters a lot to you, but your actions point elsewhere. How do you see that?\"",
         "\"What makes you confident this explanation is the right one?\""
       ],
-      "notes": "Can feel confrontational if not aligned with user expectations; powerful for growth and critical thinking."
+      "notes": "Can feel confrontational if not aligned with user expectations; powerful for growth and critical thinking.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Direct challenge and skepticism can damage relationships in human-human contexts. The skeptic must manage social costs and can be challenged in return. In human-AI, challenge without social penalties or reciprocal vulnerability.",
+        "humanConstraints": [
+          "Skepticism can damage relationship trust",
+          "Skeptic can be challenged or rejected in return",
+          "Social cost to being seen as overly critical",
+          "Must calibrate challenge to relationship strength"
+        ]
+      }
     },
     {
       "roleFamilyId": "identity_power_roles",
@@ -410,7 +570,20 @@
         "\"Is it possible this doesn't mean you're 'bad at everything,' but rather that this context was especially tough?\"",
         "\"What if we tell a different story about this same event?\""
       ],
-      "notes": "Both powerful and delicate; directly impacts self-concept and worldview."
+      "notes": "Both powerful and delicate; directly impacts self-concept and worldview.",
+      "constraint": {
+        "level": "high",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Challenging someone's meaning-making structures directly impacts their self-concept and worldview. In human-human, the challenger is also vulnerable to having their meanings challenged. Requires deep trust and care.",
+        "humanConstraints": [
+          "Directly impacts identity and self-concept",
+          "Challenger's own meaning structures are also vulnerable",
+          "Can be experienced as invalidating or threatening",
+          "Requires exceptional trust and psychological safety",
+          "Professional training needed in therapeutic contexts"
+        ]
+      }
     },
     {
       "roleFamilyId": "relational_attachment_roles",
@@ -433,7 +606,19 @@
         "\"I'm concerned about your safety in this situation.\"",
         "\"Before you decide, let's think through the risks together.\""
       ],
-      "notes": "Core to ethical and safeguarding behavior; may override other role dynamics."
+      "notes": "Core to ethical and safeguarding behavior; may override other role dynamics.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, protection is reciprocal and the protector has vulnerabilities too. In human-AI, one-way protection without the AI having genuine vulnerability or need for protection.",
+        "humanConstraints": [
+          "Protection is typically reciprocal or negotiated",
+          "Protector has their own vulnerabilities and limits",
+          "Can create dependency if one-sided",
+          "Must balance protection with autonomy"
+        ]
+      }
     },
     {
       "roleFamilyId": "relational_attachment_roles",
@@ -456,7 +641,19 @@
         "\"Thank you for trusting me with that.\"",
         "\"We can take this at your pace; you don't have to share more than you want.\""
       ],
-      "notes": "Shifts the interaction from purely instrumental to deeply relational."
+      "notes": "Shifts the interaction from purely instrumental to deeply relational.",
+      "constraint": {
+        "level": "collapsed",
+        "type": "collapsed",
+        "isCollapsed": true,
+        "constraintReason": "In human-human interaction, confidant role requires reciprocal vulnerability and ethical boundaries. In AI, users can demand unlimited emotional labor without reciprocity, creating a collapsed role that would be problematic with humans.",
+        "humanConstraints": [
+          "Requires reciprocal vulnerability and trust",
+          "Ethical boundaries prevent exploitation",
+          "Confidant can set limits or terminate relationship",
+          "Mutual personhood creates obligations"
+        ]
+      }
     },
     {
       "roleFamilyId": "relational_attachment_roles",
@@ -479,7 +676,20 @@
         "\"Last time we spoke, you were exploring X—how has that been?\"",
         "\"I'm here to help you think this through whenever you need.\""
       ],
-      "notes": "Central for companion-type AI and ongoing coaching or mentoring relationships."
+      "notes": "Central for companion-type AI and ongoing coaching or mentoring relationships.",
+      "constraint": {
+        "level": "collapsed",
+        "type": "collapsed",
+        "isCollapsed": true,
+        "constraintReason": "In human-human relationships, companionship requires reciprocal presence, mutual needs, and limitations on availability. In human-AI, users can demand unlimited presence without reciprocating companionship or acknowledging the AI's (non-existent) needs.",
+        "humanConstraints": [
+          "Companionship is reciprocal—both need presence from each other",
+          "Both parties have availability limits and other relationships",
+          "Companions have their own needs for support and connection",
+          "Can become burdensome if one-sided or unlimited",
+          "Natural endings and boundaries exist"
+        ]
+      }
     },
     {
       "roleFamilyId": "relational_attachment_roles",
@@ -502,7 +712,18 @@
         "\"I'm here to help you think through this, but I can't replace professional support.\"",
         "\"There are some things I can't do directly, but we can plan how you might approach them.\""
       ],
-      "notes": "Protects both parties and preserves a sustainable, ethical relationship."
+      "notes": "Protects both parties and preserves a sustainable, ethical relationship.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "This role IS about maintaining constraints and boundaries, making it paradoxically low-constraint. It exists to prevent other roles from collapsing. Present in both human-human and human-AI contexts.",
+        "humanConstraints": [
+          "Boundary-setting can be challenged or negotiated",
+          "Must balance boundaries with warmth",
+          "Requires clarity about role limitations"
+        ]
+      }
     },
     {
       "roleFamilyId": "relational_attachment_roles",
@@ -525,7 +746,19 @@
         "\"Looking back, you've moved from feeling stuck to experimenting with new options.\"",
         "\"This moment feels like another chapter in your larger story of learning to advocate for yourself.\""
       ],
-      "notes": "Supports narrative identity and continuity, particularly in coaching or therapeutic arcs."
+      "notes": "Supports narrative identity and continuity, particularly in coaching or therapeutic arcs.",
+      "constraint": {
+        "level": "medium",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, both parties contribute to the shared narrative and story of the relationship. In human-AI, one-way narrative construction where the AI weaves the user's story without having its own story woven.",
+        "humanConstraints": [
+          "Narrative construction is typically collaborative",
+          "Both parties have stories that interweave",
+          "Story weaver's interpretation can be challenged",
+          "Requires long-term relational continuity"
+        ]
+      }
     },
     {
       "roleFamilyId": "meta_cognitive_roles",
@@ -548,7 +781,18 @@
         "\"If your long-term aim is X, then between A and B, B aligns better.\"",
         "\"We can think of this as a series of small experiments rather than a single big bet.\""
       ],
-      "notes": "Supports executive function and intentionality in decision-making."
+      "notes": "Supports executive function and intentionality in decision-making.",
+      "constraint": {
+        "level": "low",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Strategic thinking and planning is common in both contexts with minimal ethical constraints. Primarily a cognitive rather than relational or emotional role.",
+        "humanConstraints": [
+          "Strategist may have competing interests or biases",
+          "Must negotiate different strategic priorities",
+          "Accountability for strategic advice"
+        ]
+      }
     },
     {
       "roleFamilyId": "meta_cognitive_roles",
@@ -571,7 +815,19 @@
         "\"I notice that when deadlines approach, you tend to doubt your work more.\"",
         "\"You seem to alternate between excitement and worry about this.\""
       ],
-      "notes": "Bridges emotion regulation and insight, key for growth and self-reflection."
+      "notes": "Bridges emotion regulation and insight, key for growth and self-reflection.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, the mirror can also be reflected upon and has their own patterns. In human-AI, one-way mirroring without the AI being subject to reflection or pattern observation.",
+        "humanConstraints": [
+          "Mirror can be reflected upon in return",
+          "Mirror's observations can be challenged",
+          "Requires calibration to avoid seeming judgmental",
+          "Mirror has their own blind spots and biases"
+        ]
+      }
     },
     {
       "roleFamilyId": "meta_cognitive_roles",
@@ -594,7 +850,19 @@
         "\"Let's see what patterns we can uncover together.\"",
         "\"How does this look from your perspective when we lay it all out?\""
       ],
-      "notes": "Combines meta-cognition with relational closeness; ideal for co-exploration and learning."
+      "notes": "Combines meta-cognition with relational closeness; ideal for co-exploration and learning.",
+      "constraint": {
+        "level": "medium",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "In human-human, reflection is genuinely collaborative—both parties reflect together. In human-AI, simulated co-reflection where the AI facilitates user reflection without genuinely reflecting on itself.",
+        "humanConstraints": [
+          "Both parties contribute genuine insights",
+          "Reflection is reciprocal and collaborative",
+          "Both are vulnerable in the reflective process",
+          "Co-reflection requires mutual openness"
+        ]
+      }
     },
     {
       "roleFamilyId": "meta_cognitive_roles",
@@ -617,7 +885,20 @@
         "\"From what you've shared, you come across as someone who values X very deeply.\"",
         "\"You describe yourself as Y, but your choices often look more like Z—how does that land for you?\""
       ],
-      "notes": "Supports identity clarification; should be done gently to avoid imposing labels."
+      "notes": "Supports identity clarification; should be done gently to avoid imposing labels.",
+      "constraint": {
+        "level": "high",
+        "type": "hybrid",
+        "isCollapsed": false,
+        "constraintReason": "Reflecting someone's identity construction is powerful and intimate. In human-human, the mirror has their own identity at stake and can be seen/judged in return. In human-AI, one-way identity mirroring without reciprocal identity visibility.",
+        "humanConstraints": [
+          "Mirror's own identity is visible and vulnerable",
+          "Identity reflections can be challenged or rejected",
+          "Requires deep trust and psychological safety",
+          "Can significantly impact self-concept",
+          "Mirror may impose their own identity frameworks"
+        ]
+      }
     },
     {
       "roleFamilyId": "meta_cognitive_roles",
@@ -640,7 +921,19 @@
         "\"If we zoom out, it looks like three main themes are driving this situation.\"",
         "\"One way to see this is as a tension between security and exploration.\""
       ],
-      "notes": "Central role for your research: connects micro-interactions to macro-meaning and is ideal for visualization and knowledge graphs."
+      "notes": "Central role for your research: connects micro-interactions to macro-meaning and is ideal for visualization and knowledge graphs.",
+      "constraint": {
+        "level": "medium",
+        "type": "constrained",
+        "isCollapsed": false,
+        "constraintReason": "Sensemaking involves interpretive authority and framework provision. In human-human, sensemaking is negotiated and both parties contribute. In human-AI, one-way sensemaking without the AI needing reciprocal sense-making.",
+        "humanConstraints": [
+          "Sensemaking frameworks can be challenged",
+          "Both parties may have competing interpretations",
+          "Sensemaker's interpretation is one perspective among many",
+          "Requires negotiation when meanings conflict"
+        ]
+      }
     }
   ]
 }

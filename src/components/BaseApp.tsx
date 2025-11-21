@@ -17,6 +17,7 @@ import { TimelinePane } from '../panes/TimelinePane';
 import { GraphPane } from '../panes/GraphPane';
 import { DatasetViewerPane } from '../panes/DatasetViewerPane';
 import { RoleMatrixPane } from '../panes/RoleMatrixPane';
+import { RoleEmergencePane } from '../panes/RoleEmergencePane';
 import { EmergentRoleDiscovery } from './analysis/EmergentRoleDiscovery';
 import { LayerDetailModal } from './LayerDetailModal';
 import { createLayerSelections } from '../utils/layerOrganization';
@@ -389,6 +390,22 @@ export function BaseApp({
           }}
         />;
         break;
+      case 'role-emergence':
+        content = <RoleEmergencePane 
+          selectedRoleId={selectedNodeId}
+          onRoleSelect={(role) => {
+            // Find the corresponding node in domainGraph if it exists
+            const matchingNode = domainGraph.nodes.find(n => 
+              n.label?.toLowerCase() === role.label.toLowerCase() ||
+              n.id === role.roleId
+            );
+            if (matchingNode) {
+              setSelectedNodeId(matchingNode.id);
+            }
+            logger.debug('Role selected:', role);
+          }}
+        />;
+        break;
       default:
         return;
     }
@@ -402,7 +419,8 @@ export function BaseApp({
       'raw': 'Raw Data',
       'dataset': 'Dataset Viewer',
       'emergent-roles': 'Emergent Roles',
-      'role-matrix': 'Role Matrix (5×5)'
+      'role-matrix': 'Role Matrix (5×5)',
+      'role-emergence': 'Role Emergence'
     };
 
     setPanes(prev => [...prev, {
@@ -475,6 +493,13 @@ export function BaseApp({
       category: 'View',
       icon: '⚡',
       action: () => handleOpenPane('role-matrix')
+    },
+    {
+      id: 'open-role-emergence',
+      label: 'Open Role Emergence Visualization',
+      category: 'Analysis',
+      icon: '🌊',
+      action: () => handleOpenPane('role-emergence')
     },
     {
       id: 'open-emergent-roles',

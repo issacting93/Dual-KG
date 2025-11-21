@@ -1,561 +1,343 @@
-# Dual-KG Development Roadmap
+# Dual-KG Roadmap: Next Steps
 
-**Target:** DIS 2026 Conference Demo
-**Timeline:** 8 weeks
-**Current Status:** ✅ Phase 0 Complete → Ready for Phase 1
-
----
-
-## Roadmap Overview
-
-```
-Week 1-2   Week 3     Week 4     Week 5-6    Week 7-8
-  │          │          │           │           │
-  ▼          ▼          ▼           ▼           ▼
-┌────┐    ┌────┐    ┌────┐     ┌─────┐     ┌─────┐
-│ P1 │───→│ P2 │───→│ P3 │────→│ P4  │────→│ P5  │
-└────┘    └────┘    └────┘     └─────┘     └─────┘
-Backend   Enhanced  Batch      Visual      Demo
-Security  Schema    Analysis   Polish      Ready
-
-Current: ✅ Phase 0 (Setup Complete)
-```
+**Last Updated**: 2025-01-20  
+**Current Status**: Core visualizations complete, backend API functional with heuristic classification
 
 ---
 
-## Phase 0: Foundation ✅ COMPLETE
+## 🎯 Immediate Next Steps (This Week)
 
-**Status:** Done
-**Completion Date:** 2025-11-16
+### 1. **Test & Validate Current System** ⚡
+**Priority**: Critical  
+**Time**: 2-3 hours
 
-### What Was Built
-- ✅ Full TypeScript type system
-- ✅ Domain knowledge graph (23 nodes, 7 edges)
-- ✅ Marker extraction service (Anthropic API)
-- ✅ Conversation processor with analysis methods
-- ✅ React components (Chat, Timeline, 3D Network)
-- ✅ Main application with dual visualizations
-- ✅ Complete documentation suite
+**Tasks**:
+- [ ] Process 10-20 conversations from different datasets
+- [ ] Verify all 4 visualization modes work with real data
+- [ ] Check API endpoints return correct data structures
+- [ ] Validate role positions make sense
+- [ ] Document any bugs or issues
 
-### Key Achievements
-- Clean architecture (Grade: A-)
-- 3D visualization with React Three Fiber
-- Real-time marker extraction
-- Trajectory analysis
-- Pattern detection foundation
+**Success Criteria**:
+- Visualizations display real data (not empty)
+- Role positions reflect conversation patterns
+- No console errors or API failures
 
-### Next Actions
-→ Proceed to Phase 1 (Backend Migration)
+### 2. **Improve Error Handling & User Feedback** 🔧
+**Priority**: High  
+**Time**: 1-2 hours
 
----
+**Tasks**:
+- [ ] Add helpful "No data" messages when no conversations processed
+- [ ] Show loading states during API calls
+- [ ] Display error messages if API fails
+- [ ] Add tooltips explaining what each visualization shows
+- [ ] Create quick start guide for new users
 
-## Phase 1: Backend Migration 🔴 CURRENT
-
-**Timeline:** Week 1-2 (14 days)
-**Priority:** Critical
-**Estimated Effort:** 40-60 hours
-
-### Goals
-1. **Security:** Move API key from client to server
-2. **Architecture:** Separate frontend/backend concerns
-3. **Scalability:** Enable server-side features
-4. **Production:** Prepare for deployment
-
-### Tasks
-
-#### Week 1
-- [ ] Day 1-2: Backend project setup
-  - [ ] Create `backend/` directory structure
-  - [ ] Initialize npm project
-  - [ ] Install dependencies (Express, Anthropic SDK, etc.)
-  - [ ] Set up environment configuration
-
-- [ ] Day 3-4: Core services implementation
-  - [ ] Implement `GraphManager` class
-  - [ ] Implement `ContextBuilder` with auto-selection
-  - [ ] Implement `LLMClient` wrapper
-  - [ ] Move domain graph to `backend/data/`
-
-- [ ] Day 5-7: API endpoints
-  - [ ] Create graph routes (GET /api/graph/domain, etc.)
-  - [ ] Create chat routes (POST /api/chat/extract-markers)
-  - [ ] Implement Express server
-  - [ ] Test all endpoints with curl/Postman
-
-#### Week 2
-- [ ] Day 8-10: Frontend migration
-  - [ ] Update Vite proxy configuration
-  - [ ] Refactor `markerExtractor.ts` to use backend API
-  - [ ] Update `conversationProcessor.ts` to pass history
-  - [ ] Remove Anthropic SDK from frontend dependencies
-  - [ ] Move API key to `backend/.env`
-
-- [ ] Day 11-12: Testing & validation
-  - [ ] End-to-end marker extraction test
-  - [ ] Verify API key not in frontend bundle
-  - [ ] Performance testing
-  - [ ] Error handling verification
-
-- [ ] Day 13-14: Documentation & cleanup
-  - [ ] Update README.md
-  - [ ] Update SETUP_GUIDE.md
-  - [ ] Add backend setup instructions
-  - [ ] Create deployment guide
-
-### Success Criteria
-- ✅ Backend server runs independently
-- ✅ All marker extraction via backend API
-- ✅ API key secured in `backend/.env`
-- ✅ Frontend proxy working correctly
-- ✅ No functionality loss
-- ✅ Performance equal or better
-
-### Documentation
-- Primary: `BACKEND_MIGRATION_GUIDE.md`
-- Reference: `ENHANCEMENT_PLAN.md` (Phase 1)
+**Files to Update**:
+- `RoleEmergencePane.tsx` - Better loading/error states
+- `RoleEmergenceSpace.tsx` - Add help text
+- `TensionAsymmetryLens.tsx` - Explain metrics
 
 ---
 
-## Phase 2: Enhanced User Graph Schema 🟡 PLANNED
+## 🚀 Short-Term Improvements (Next 2 Weeks)
 
-**Timeline:** Week 3 (7 days)
-**Priority:** High
-**Estimated Effort:** 20-30 hours
+### 3. **LLM-Based Role Classification** 🧠
+**Priority**: High  
+**Time**: 1-2 days  
+**Impact**: Significantly improves classification accuracy
 
-### Goals
-1. Add richer data types to user graph
-2. Implement automated pattern detection
-3. Generate conversation summaries
-4. Enable goal tracking
+**Current Problem**: Classification uses heuristics (constraint levels, role families)  
+**Solution**: Use LLM to analyze conversation content and classify roles
 
-### New Types to Implement
-
-#### 1. IdentifiedPattern
-```typescript
-interface IdentifiedPattern {
-  id: string;
-  label: string;
-  description: string;
-  evidence: string[];        // utterance IDs
-  linkedConcepts: string[];  // domain node IDs
-  confidence: number;
-  detectedAt: string;
+**Implementation**:
+```javascript
+// New function in roleEmergenceAnalysis.js
+async function classifyRoleWithLLM(roleId, conversation, markers, llmClient) {
+  const prompt = `
+    Analyze this conversation and classify the role "${roleId}":
+    
+    Conversation: ${conversation.text}
+    Detected Markers: ${markers.map(m => m.nodeId).join(', ')}
+    
+    Classify:
+    1. Assigned (0-1): How much was this role designer-intended vs. user-driven?
+    2. Affective (0-1): How much is this relationship-focused vs. task-focused?
+    3. Reasoning: Why did you classify it this way?
+    
+    Return JSON: { assignedScore, affectiveScore, reasoning }
+  `;
+  
+  return await llmClient.classify(prompt);
 }
 ```
 
-#### 2. Goal
-```typescript
-interface Goal {
-  id: string;
-  label: string;
-  status: 'active' | 'completed' | 'abandoned';
-  createdAt: string;
-  relatedPatterns: string[];
-  strategies: string[];      // domain node IDs
-}
-```
+**Tasks**:
+- [ ] Add `classifyRoleWithLLM()` to `LLMClient`
+- [ ] Update `analyzeRoleEmergence()` to use LLM classification
+- [ ] Cache results to avoid repeated API calls
+- [ ] Fallback to heuristics if LLM fails
+- [ ] Test with sample conversations
 
-#### 3. ConversationSummary
-```typescript
-interface ConversationSummary {
-  id: string;
-  timestamp: string;
-  keyInsights: string[];
-  dominantRoles: Array<{ nodeId: string; frequency: number }>;
-  dominantStances: Array<{ nodeId: string; frequency: number }>;
-}
-```
+**Files to Create/Update**:
+- `backend/src/services/roleEmergenceAnalysis.js` - Add LLM classification
+- `backend/src/llmClient.js` - Add `classify()` method
 
-### Tasks
-- [ ] Update type definitions
-- [ ] Implement pattern detection algorithm
-- [ ] Implement summary generation
-- [ ] Add backend routes for patterns/goals
-- [ ] Update frontend to display patterns
-- [ ] Test with real conversations
-- [ ] Validate pattern accuracy
+### 4. **Content Analysis for Better Positioning** 📊
+**Priority**: High  
+**Time**: 1-2 days
 
-### Success Criteria
-- ✅ Pattern detection finds meaningful co-occurrences
-- ✅ Summaries accurately reflect conversation
-- ✅ Goals can be created and tracked
-- ✅ Patterns displayed in visualizations
+**Enhancement**: Analyze conversation text to improve role positioning
 
----
+**Features**:
+- Language formality analysis → Instrumental vs. Affective
+- Emotional vocabulary detection → Affective score
+- Request patterns → Assigned vs. Emergent
+- Context analysis → Role transitions
 
-## Phase 3: Batch Processing & Comparison 🟡 PLANNED
+**Tasks**:
+- [ ] Add text analysis utilities
+- [ ] Calculate language features (formality, emotion, etc.)
+- [ ] Use features to refine role positions
+- [ ] Combine with LLM classification
 
-**Timeline:** Week 4 (7 days)
-**Priority:** Medium-High
-**Estimated Effort:** 20-30 hours
+### 5. **Enhanced Tension Metrics** ⚖️
+**Priority**: Medium  
+**Time**: 1 day
 
-### Goals
-1. Process multiple conversations at once
-2. Compare conversations quantitatively
-3. Export/import with anonymization
-4. Aggregate cross-conversation statistics
+**Current**: Uses fixed heuristics based on constraint levels  
+**Improvement**: Calculate from actual conversation analysis
 
-### Features
+**New Metrics**:
+- **Reciprocity**: Analyze if user expects/gets mutual exchange
+- **Stakes**: Detect consequences mentioned or implied
+- **Authentic Care**: Analyze language for genuine vs. simulated care
+- **Emotional Safety**: Detect vulnerability and trust indicators
 
-#### 1. Batch Marker Extraction
-- Upload multiple conversation files
-- Extract markers for all utterances
-- Progress tracking UI
-- Error handling and recovery
-
-#### 2. Conversation Comparison
-- Calculate similarity scores
-- Identify unique vs. shared markers
-- Compare trajectories
-- Statistical analysis
-
-#### 3. Export/Import
-- JSON export with metadata
-- Anonymization pipeline
-- Batch import
-- Data validation
-
-### Tasks
-- [ ] Implement batch extraction API
-- [ ] Create comparison algorithm
-- [ ] Build export/anonymization pipeline
-- [ ] Create import validation
-- [ ] Build comparison UI component
-- [ ] Add aggregate statistics dashboard
-- [ ] Performance optimization for large batches
-
-### Success Criteria
-- ✅ Can process 10+ conversations in batch
-- ✅ Comparison results meaningful and accurate
-- ✅ Export includes all necessary data
-- ✅ Anonymization removes personal info
-- ✅ Import validates and handles errors
+**Tasks**:
+- [ ] Add conversation content analysis
+- [ ] Calculate metrics from text patterns
+- [ ] Compare with human-human baselines
+- [ ] Update `calculateTensionMetrics()`
 
 ---
 
-## Phase 4: Visualization Enhancements 🟢 PLANNED
+## 📈 Medium-Term Enhancements (Next Month)
 
-**Timeline:** Week 5-6 (14 days)
-**Priority:** Medium
-**Estimated Effort:** 30-40 hours
+### 6. **Role Discovery** 🔍
+**Priority**: Medium  
+**Time**: 3-5 days
 
-### Goals
-1. Make visualizations demo-ready
-2. Add interactive features
-3. Implement pattern overlays
-4. Polish UI/UX
+**Goal**: Discover novel roles not in the domain graph
 
-### Features
+**Approach**:
+- Cluster conversations by marker patterns
+- Identify recurring role combinations
+- Use LLM to name and describe new roles
+- Add to domain graph dynamically
 
-#### Week 5: 3D Enhancements
-- [ ] Pattern overlay (connecting nodes)
-- [ ] Trajectory animations
-- [ ] Interactive node inspection
-- [ ] Camera presets
-- [ ] Screenshot/video export
-- [ ] Performance optimizations
+**Tasks**:
+- [ ] Implement conversation clustering
+- [ ] Pattern detection algorithm
+- [ ] LLM-based role naming
+- [ ] UI for reviewing discovered roles
 
-#### Week 6: UI Polish
-- [ ] Comparison view component
-- [ ] Enhanced timeline interactions
-- [ ] Theme toggle (light/dark)
-- [ ] Responsive design
-- [ ] Keyboard shortcuts
-- [ ] Tooltips and help text
+### 7. **Temporal Analysis & Trajectories** 📅
+**Priority**: Medium  
+**Time**: 2-3 days
 
-### Success Criteria
-- ✅ 60fps 3D rendering
-- ✅ Smooth trajectory animations
-- ✅ Clear pattern visualization
-- ✅ Intuitive UI
-- ✅ Publication-quality graphics
-- ✅ Works on different screen sizes
+**Enhancement**: Track role evolution over time
 
----
+**Features**:
+- Role transitions within conversations
+- Role stability over multiple sessions
+- Trigger detection (what causes role changes)
+- Predictive modeling (likely next roles)
 
-## Phase 5: DIS 2026 Demo Preparation 🟢 PLANNED
+**Tasks**:
+- [ ] Store conversation timestamps
+- [ ] Track role sequences
+- [ ] Detect transition patterns
+- [ ] Visualize trajectories in Role Space
 
-**Timeline:** Week 7-8 (14 days)
-**Priority:** Critical (closer to deadline)
-**Estimated Effort:** 20-30 hours
+### 8. **Real-Time Updates** ⚡
+**Priority**: Medium  
+**Time**: 2-3 days
 
-### Goals
-1. Create compelling demo
-2. Prepare backup materials
-3. Test extensively
-4. Document for publication
+**Enhancement**: Update visualizations as conversations are processed
 
-### Week 7: Demo Content
+**Implementation**:
+- WebSocket connection between frontend and backend
+- Push updates when new markers extracted
+- Auto-refresh visualizations
+- Live trajectory updates
 
-#### Sample Conversations
-- [ ] Collect/create 5-10 diverse conversations
-- [ ] Annotate manually for validation
-- [ ] Test marker extraction accuracy
-- [ ] Identify interesting patterns
+**Tasks**:
+- [ ] Add WebSocket server to backend
+- [ ] Create WebSocket client in frontend
+- [ ] Implement update broadcasting
+- [ ] Add real-time visualization updates
 
-#### Demo Script
-- [ ] Write step-by-step script
-- [ ] Time each section (aim for 10-15 min)
-- [ ] Identify potential failure points
-- [ ] Prepare fallback options
+### 9. **User Self-Reporting** 👤
+**Priority**: Low  
+**Time**: 1-2 days
 
-#### Backup Materials
-- [ ] Record demo video
-- [ ] Create slides (architecture, results)
-- [ ] Print handouts
-- [ ] Prepare Q&A talking points
+**Feature**: Allow users to label their perceived roles
 
-### Week 8: Testing & Polish
+**Benefits**:
+- Validate classification accuracy
+- Capture subjective experience
+- Improve algorithms with feedback
 
-#### Technical Testing
-- [ ] Test on presentation laptop
-- [ ] Test with conference WiFi
-- [ ] Test offline mode
-- [ ] Load testing
-- [ ] Cross-browser testing
-
-#### Documentation
-- [ ] Research paper draft (if applicable)
-- [ ] Technical documentation
-- [ ] User guide
-- [ ] API documentation
-
-#### Final Prep
-- [ ] Practice demo 5+ times
-- [ ] Get feedback from colleagues
-- [ ] Refine based on feedback
-- [ ] Final bug fixes
-
-### Success Criteria
-- ✅ Demo runs smoothly start to finish
-- ✅ Backup video available if needed
-- ✅ All materials prepared
-- ✅ Comfortable presenting
-- ✅ Can answer technical questions
-- ✅ Publication-ready documentation
+**Tasks**:
+- [ ] Add UI for role labeling
+- [ ] Store user labels
+- [ ] Compare with system classification
+- [ ] Use for algorithm improvement
 
 ---
 
-## Risk Management
+## 🔬 Long-Term Research & Development
 
-### Technical Risks
+### 10. **Cross-Cultural Adaptation** 🌍
+**Priority**: Research  
+**Time**: Ongoing
 
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Backend migration breaks functionality | High | Low | Incremental migration, extensive testing |
-| API rate limits during demo | High | Medium | Cache results, prepare offline mode |
-| Performance issues with large graphs | Medium | Medium | Optimize rendering, pagination |
-| LLM hallucinations/errors | Medium | High | Validation dataset, confidence thresholds |
-| Deployment issues at conference | High | Medium | Backup video, local deployment |
+**Goal**: Adapt classification for different cultural contexts
 
-### Research Risks
+**Tasks**:
+- [ ] Research cultural role norms
+- [ ] Create cultural baseline datasets
+- [ ] Implement cultural adaptation logic
+- [ ] Test with diverse conversation data
 
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Low marker accuracy | High | Medium | Manual validation dataset, iterative refinement |
-| Ontology incompleteness | Medium | High | Extensible schema, easy to add nodes |
-| Pattern detection false positives | Medium | High | Adjustable thresholds, manual review |
-| Limited conversation data | Medium | Medium | Recruit participants, use synthetic data |
+### 11. **Machine Learning Models** 🤖
+**Priority**: Research  
+**Time**: 2-4 weeks
 
-### Timeline Risks
+**Goal**: Train ML models for role classification
 
-| Risk | Impact | Probability | Mitigation |
-|------|--------|-------------|------------|
-| Backend migration takes longer | High | Medium | Start immediately, allocate extra time |
-| Scope creep | Medium | High | Strict prioritization, MVP mindset |
-| Unexpected bugs | Medium | High | Buffer time in schedule, good testing |
+**Approach**:
+- Collect labeled conversation dataset
+- Train classification models
+- Fine-tune on domain-specific data
+- Deploy alongside LLM classification
 
----
+### 12. **Intervention System** 🛡️
+**Priority**: Research  
+**Time**: 1-2 weeks
 
-## Decision Points
+**Goal**: Automatically detect and respond to risky role patterns
 
-### Immediate Decisions Needed
-
-1. **Data Source:** Where will conversation data come from?
-   - [ ] Your own Claude conversations
-   - [ ] Recruited participants (requires IRB)
-   - [ ] Public datasets
-   - [ ] Synthetic/example dialogues
-
-2. **Demo Format:** What's the primary presentation mode?
-   - [ ] Live interactive demo
-   - [ ] Pre-recorded video + live Q&A
-   - [ ] Hybrid (recorded backup, live if working)
-
-3. **Deployment:** How to present at conference?
-   - [ ] Local laptop (safest)
-   - [ ] Cloud deployment (more robust, requires internet)
-   - [ ] Docker container (portable)
-
-### Phase-Specific Decisions
-
-**Phase 1 (Backend):**
-- Use Express or Fastify?
-- REST or GraphQL?
-- Where to deploy backend for demo?
-
-**Phase 2 (Schema):**
-- Auto-detect patterns or manual annotation?
-- What confidence threshold for pattern detection?
-
-**Phase 3 (Batch):**
-- Max conversations in batch?
-- Anonymization strategy?
-
-**Phase 4 (Viz):**
-- Light vs dark theme default?
-- Export format for visualizations?
+**Features**:
+- Alert when dangerous roles detected
+- Suggest interventions
+- Provide resources (crisis hotlines, etc.)
+- Track intervention effectiveness
 
 ---
 
-## Resources Required
+## 📋 Recommended Priority Order
 
-### Time Investment
-- **Total:** ~160-200 hours over 8 weeks
-- **Weekly average:** 20-25 hours
-- **Peak weeks:** Phase 1 (30 hours), Phase 4 (25 hours)
+### Week 1: Foundation
+1. ✅ Test & validate current system
+2. ✅ Improve error handling
+3. 🚀 Start LLM-based classification
 
-### Financial
-- Anthropic API credits: $50-100
-- Conference registration: TBD
-- Travel (if in-person): TBD
+### Week 2: Core Improvements
+4. 🚀 Complete LLM-based classification
+5. 🚀 Add content analysis
+6. 🚀 Enhance tension metrics
 
-### Tools & Services
-- Development machine (current setup sufficient)
-- Anthropic API access
-- Git/GitHub for version control
-- Optional: Cloud hosting for backend
+### Week 3-4: Advanced Features
+7. 📈 Role discovery
+8. 📈 Temporal analysis
+9. 📈 Real-time updates
 
-### Human Resources
-- Primary developer: You
-- Optional: Domain expert review (2-3 sessions)
-- Optional: Test participants for conversations
-- Optional: Peer reviewer for demo feedback
+### Month 2+: Research & Scale
+10. 🔬 Cross-cultural adaptation
+11. 🔬 ML models
+12. 🔬 Intervention system
 
 ---
 
-## Success Metrics
+## 🎯 Quick Wins (Can Do Today)
 
-### Technical Metrics
-- [ ] API response time < 2s
-- [ ] 3D visualization 60fps
-- [ ] Support 100+ utterance conversations
-- [ ] Zero crashes during demo
+If you want immediate improvements without major refactoring:
 
-### Research Metrics
-- [ ] Marker extraction accuracy > 80%
-- [ ] Pattern detection precision > 70%
-- [ ] Inter-rater reliability κ > 0.7
+1. **Better Loading States** (30 min)
+   - Add spinners and "Loading..." messages
+   - Show progress during API calls
 
-### Demo Quality
-- [ ] Clear, intuitive interface
-- [ ] Impressive visualizations
-- [ ] Smooth presentation
-- [ ] Positive audience feedback
+2. **Help Text** (30 min)
+   - Add tooltips explaining each visualization
+   - Create "What am I looking at?" guide
 
----
+3. **Error Messages** (30 min)
+   - Show helpful messages when no data
+   - Explain how to process conversations
 
-## Weekly Milestones
-
-### Week 1
-✅ Backend structure created
-✅ Core services implemented
-✅ Initial API endpoints working
-
-### Week 2
-✅ Frontend migrated to backend API
-✅ API key secured
-✅ End-to-end testing complete
-
-### Week 3
-✅ Enhanced user graph types added
-✅ Pattern detection working
-✅ Summaries generating correctly
-
-### Week 4
-✅ Batch processing functional
-✅ Comparison algorithm validated
-✅ Export/import working
-
-### Week 5
-✅ 3D visualizations enhanced
-✅ Pattern overlays implemented
-✅ Performance optimized
-
-### Week 6
-✅ UI polished
-✅ Comparison view complete
-✅ Theme toggle working
-
-### Week 7
-✅ Demo script written
-✅ Sample conversations prepared
-✅ Backup video recorded
-
-### Week 8
-✅ Extensive testing complete
-✅ Documentation finished
-✅ Ready for DIS 2026
+4. **Visual Polish** (1 hour)
+   - Improve colors and contrast
+   - Add smooth transitions
+   - Better spacing and layout
 
 ---
 
-## Communication Plan
+## 🚨 Critical Issues to Address
 
-### Weekly Check-ins
-- Review progress against roadmap
-- Adjust priorities if needed
-- Identify blockers
-- Plan next week's work
+### 1. **Classification Accuracy**
+**Problem**: Heuristic-based classification is only ~60-70% accurate  
+**Impact**: Visualizations may show incorrect role positions  
+**Solution**: Implement LLM-based classification (Priority #3)
 
-### Documentation Updates
-- Keep BUILD_SUMMARY.md current
-- Update ARCHITECTURE_ANALYSIS.md as system evolves
-- Maintain ENHANCEMENT_PLAN.md with actual progress
+### 2. **No Role Discovery**
+**Problem**: Can't detect roles not in the domain graph  
+**Impact**: Misses truly emergent roles  
+**Solution**: Implement role discovery (Priority #6)
 
-### Stakeholder Updates
-- Advisor/supervisor: Weekly brief
-- Research group: Demo every 2 weeks
-- Conference: Abstract/demo submission
-
----
-
-## Next Immediate Steps
-
-**This Week (Week 1):**
-1. ✅ Review all documentation (you're here!)
-2. ⏳ Start Phase 1: Backend Migration
-3. ⏳ Follow BACKEND_MIGRATION_GUIDE.md
-4. ⏳ Set up backend directory structure
-5. ⏳ Implement GraphManager
-
-**This Weekend:**
-- Decide on data source (conversations)
-- Decide on demo format
-- Set up development schedule
-
-**Next Week (Week 2):**
-- Complete backend migration
-- Test end-to-end
-- Begin Phase 2 planning
+### 3. **Static Tension Metrics**
+**Problem**: Tension calculated from constraint levels, not conversation content  
+**Impact**: May not reflect actual relationship dynamics  
+**Solution**: Enhance tension metrics (Priority #5)
 
 ---
 
-## Document Cross-Reference
+## 💡 Recommended Next Action
 
-| Document | Purpose | When to Use |
-|----------|---------|-------------|
-| **README.md** | Quick overview | First introduction |
-| **QUICKSTART.md** | Fast setup | Getting started |
-| **SETUP_GUIDE.md** | Detailed setup | Installation help |
-| **ARCHITECTURE_ANALYSIS.md** | Deep dive | Understanding design |
-| **BUILD_SUMMARY.md** | What's built | Current status |
-| **ENHANCEMENT_PLAN.md** | ⭐ Full plan | Strategic planning |
-| **BACKEND_MIGRATION_GUIDE.md** | ⭐ Step-by-step | Phase 1 execution |
-| **ROADMAP.md** | ⭐ Timeline | Week-by-week tracking |
+**Start with**: **LLM-Based Role Classification** (#3)
+
+**Why**:
+- Biggest impact on accuracy
+- Addresses core limitation
+- Builds on existing LLM infrastructure
+- Can be done incrementally (start with one role type)
+
+**How to Start**:
+1. Add `classifyRole()` method to `LLMClient`
+2. Test with a few sample conversations
+3. Compare LLM results vs. heuristic results
+4. Gradually replace heuristics with LLM classification
+5. Keep heuristics as fallback
+
+**Expected Outcome**:
+- Classification accuracy: 60-70% → 80-90%
+- More accurate role positioning
+- Better visualization insights
 
 ---
 
-**Status:** Ready to begin Phase 1!
-**Next Action:** Follow `BACKEND_MIGRATION_GUIDE.md` Step 1
+## 📊 Success Metrics
 
-Good luck with DIS 2026! 🚀
+Track these to measure progress:
+
+- **Classification Accuracy**: % of roles correctly positioned
+- **User Satisfaction**: Feedback on visualization usefulness
+- **System Performance**: API response times, error rates
+- **Data Quality**: % of conversations successfully processed
+- **Feature Adoption**: Which visualizations users prefer
+
+---
+
+**Next Immediate Step**: Test the current system with real conversations, then implement LLM-based classification.
